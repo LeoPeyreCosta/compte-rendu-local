@@ -15,7 +15,7 @@ import sys
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Protocol
+from typing import Any, Protocol
 
 journal = logging.getLogger(__name__)
 
@@ -95,7 +95,7 @@ class TranscripteurWhisper:
     modele: str = "large-v3-turbo"
     appareil: str = "auto"  # « auto », « cuda » ou « cpu »
     langue: str = "fr"
-    _whisper: object = field(default=None, init=False, repr=False)
+    _whisper: Any = field(default=None, init=False, repr=False)  # faster_whisper.WhisperModel
     _appareil_charge: str = field(default="", init=False, repr=False)
 
     def _charger(self, appareil: str) -> None:

@@ -116,9 +116,12 @@ def analyser_reponse(contenu: str) -> dict:
         propres = []
         for element in valeur if isinstance(valeur, list) else []:
             if isinstance(element, dict):
-                ligne = {c: element.get(c) if isinstance(element.get(c), str) else "" for c in cles}
-                if ligne[cles[0]].strip():
-                    propres.append({c: v.strip() for c, v in ligne.items()})
+                ligne: dict[str, str] = {}
+                for cle in cles:
+                    valeur_cle = element.get(cle)
+                    ligne[cle] = valeur_cle.strip() if isinstance(valeur_cle, str) else ""
+                if ligne[cles[0]]:
+                    propres.append(ligne)
         return propres
 
     return {
