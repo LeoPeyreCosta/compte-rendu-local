@@ -89,7 +89,8 @@ def _bibliotheques_cuda_pip() -> None:
 @dataclass
 class TranscripteurWhisper:
     """Transcription locale par faster-whisper. Le modèle est téléchargé une
-    fois depuis Hugging Face puis lu sur le disque."""
+    fois depuis Hugging Face puis lu sur le disque ; avec la variable
+    d'environnement ``HF_HUB_OFFLINE=1``, aucune requête n'est faite."""
 
     modele: str = "large-v3-turbo"
     appareil: str = "auto"  # « auto », « cuda » ou « cpu »
