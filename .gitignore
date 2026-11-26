@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/
+
+# Audio du corpus : régénéré par outils/generer_audio.py
+*.wav
+
+# Vos enregistrements et leurs sorties : ne jamais les versionner
+enregistrements/
+*.transcription.txt
+*.compte-rendu.md
