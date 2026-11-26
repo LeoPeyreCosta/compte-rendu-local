@@ -65,3 +65,12 @@ def test_doublons_entre_blocs_fusionnes(transcription, client_factice):
     assert len(client.blocs) > 1
     assert compte_rendu.sujets == ["Plan grand froid"]
     assert len(compte_rendu.decisions) == 1
+
+
+def test_formule_de_celui_qui_parle_n_est_pas_un_responsable(transcription, client_factice):
+    citation = "tu peux vérifier le chauffage avant le 10 décembre"
+    client = client_factice(reponse(actions=[
+        {"quoi": "Vérifier le chauffage", "qui": "de mon côté", "echeance": "", "citation": citation},
+        {"quoi": "Vérifier la chaudière", "qui": "Moi-même", "echeance": "", "citation": citation},
+    ]))
+    assert [a.qui for a in rediger(transcription, client).actions] == ["", ""]

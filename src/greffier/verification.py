@@ -37,6 +37,8 @@ MOTS_VIDES = frozenset("le la les l de du des d au aux a et en un une pour par s
 #: « J' ») et formules que le modèle écrit au lieu de laisser le champ vide.
 NON_RESPONSABLES = frozenset(
     "je j moi tu toi il elle on nous vous ils elles lui eux me m te t se s "
+    # « De mon côté », « moi-même » : celui qui parle, dont on ignore le nom.
+    "mon ma mes cote meme memes "
     "non specifie specifiee precise precisee identifie identifiee inconnu inconnue "
     "aucun aucune personne na nc".split()
 )
