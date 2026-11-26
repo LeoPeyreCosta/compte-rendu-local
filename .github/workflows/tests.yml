@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Installation (sans faster-whisper : les tests n'en ont pas besoin)
+      - name: Installation, sans faster-whisper (inutile aux tests)
         run: python -m pip install -e ".[dev]" pyflakes
       - name: Analyse statique
         run: python -m pyflakes src tests outils
