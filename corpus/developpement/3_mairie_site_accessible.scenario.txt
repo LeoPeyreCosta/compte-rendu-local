@@ -1,0 +1,33 @@
+titre: Réunion de projet — refonte du site internet de la mairie
+voix: ISABELLE=Julie, MATHIEU=Paul, FATOU=Hortense
+---
+ISABELLE: Bonjour Mathieu, bonjour Fatou. On fait le point sur la refonte du site de la mairie. Je rappelle l'objectif : un site plus simple, et surtout accessible, puisque notre audit de l'an dernier donnait un taux de conformité de 41 pour cent seulement.
+FATOU: Et je rappelle que c'est une obligation légale pour une collectivité. On doit publier une déclaration d'accessibilité à jour.
+ISABELLE: Exactement. Mathieu, où en est le développement ?
+MATHIEU: Les gabarits de pages sont prêts, la recherche fonctionne. Ce qui reste, ce sont les formulaires et la migration des anciens contenus. On a encore plus de 600 pages à reprendre.
+ISABELLE: La mise en ligne était prévue en février. C'est tenable ?
+MATHIEU: Honnêtement, non. Avec la migration des contenus, je vois plutôt fin mars.
+FATOU: Et je préfère qu'on prenne le temps de tester avec des usagers avant d'ouvrir.
+ISABELLE: D'accord. On décale la mise en ligne à fin mars. Je préfère un site prêt qu'un site bâclé.
+ISABELLE: Deuxième point, les formulaires. Aujourd'hui, on a onze formulaires différents, et les usagers ne savent jamais lequel choisir.
+MATHIEU: Je propose de les remplacer par un formulaire unique de demande, avec une première question sur le sujet, et ensuite les champs qui s'adaptent.
+FATOU: À condition que chaque champ ait une étiquette visible et que les messages d'erreur soient lus par les lecteurs d'écran.
+ISABELLE: Très bien, on remplace les onze formulaires par un formulaire unique de demande. Fatou, tu feras la relecture accessibilité.
+MATHIEU: Il y a un autre problème : les contrastes. Les boutons verts de la charte graphique ne sont pas assez contrastés. Je dois les corriger.
+ISABELLE: Tu peux le faire pour quand ?
+MATHIEU: Pour fin janvier, c'est faisable.
+FATOU: Ensuite, je voudrais organiser des tests avec de vrais usagers. J'ai déjà le contact de trois personnes malvoyantes et d'une personne qui utilise une commande vocale.
+ISABELLE: Excellente idée. Quand ?
+FATOU: La semaine du 19 janvier, si les gabarits sont stables.
+MATHIEU: Ils le seront.
+ISABELLE: Troisième point, les délibérations du conseil municipal. Aujourd'hui, on les publie en PDF scanné, et ce n'est pas lisible par un lecteur d'écran.
+FATOU: C'est le plus gros point de non-conformité de l'audit.
+MATHIEU: On peut publier chaque délibération aussi en page HTML, en plus du PDF signé.
+ISABELLE: On fait comme ça : chaque délibération sera publiée en HTML en plus du PDF.
+MATHIEU: Une dernière idée : le service communication voulait un assistant conversationnel sur la page d'accueil, pour répondre aux questions des habitants.
+FATOU: Je suis réservée. Ces outils sont souvent mal accessibles, et ils donnent parfois des réponses fausses.
+ISABELLE: Je suis d'accord avec Fatou. Pas d'assistant conversationnel, en tout cas pas avant d'avoir un site accessible. On n'en met pas dans cette version.
+MATHIEU: Entendu.
+FATOU: Il reste la question du budget pour le nouvel audit d'accessibilité, celui qui permettra de mettre à jour la déclaration. Il coûte environ 8000 euros.
+ISABELLE: Ce budget n'est pas encore validé, je dois en parler à la direction générale. On le garde en suspens.
+ISABELLE: Je présenterai le nouveau calendrier au bureau municipal le 8 janvier. Merci à vous deux.

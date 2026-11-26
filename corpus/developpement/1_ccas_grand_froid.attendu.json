@@ -1,0 +1,20 @@
+{
+  "decisions": [
+    {"id": "D1", "description": "L'accueil de jour reste ouvert jusqu'à 21 heures pendant le plan grand froid", "mots_cles": [["accueil"], ["21"]]},
+    {"id": "D2", "description": "Deux maraudes par soir, à 19 heures et à 23 heures", "mots_cles": [["maraude"], ["deux", "19", "23", "deuxieme", "seconde"]]},
+    {"id": "D3", "description": "Convention avec l'association Main Tendue pour dix places d'hébergement", "mots_cles": [["main tendue", "convention"]]}
+  ],
+  "idees_ecartees": [
+    {"id": "N1", "description": "Ouvrir le gymnase la nuit : proposé puis écarté", "mots_cles": [["gymnase", "coubertin"]]}
+  ],
+  "actions": [
+    {"id": "A1", "description": "Vérifier le chauffage de la salle de l'accueil de jour", "mots_cles": [["chauffage", "chaudiere"]], "qui": ["karim"], "echeance": [["10"]]},
+    {"id": "A2", "description": "Préparer le planning des bénévoles des maraudes", "mots_cles": [["planning", "benevole"]], "qui": ["paul"], "echeance": [["lundi"]]},
+    {"id": "A3", "description": "Envoyer le projet de convention à Main Tendue", "mots_cles": [["convention", "main tendue"]], "qui": ["nadia"], "echeance": [["semaine prochaine"]]},
+    {"id": "A4", "description": "Mettre à jour la liste des personnes isolées", "mots_cles": [["liste", "isole"]], "qui": ["sophie"], "echeance": [["vendredi"]]}
+  ],
+  "points_en_suspens": [
+    {"id": "P1", "description": "Financement des heures supplémentaires des agents", "mots_cles": [["heures sup", "financ", "paie", "payer", "pay"]]},
+    {"id": "P2", "description": "Défraiement du taxi de retour des bénévoles", "mots_cles": [["taxi", "defrai"]]}
+  ]
+}

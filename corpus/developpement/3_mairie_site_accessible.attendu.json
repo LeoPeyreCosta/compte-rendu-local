@@ -1,0 +1,19 @@
+{
+  "decisions": [
+    {"id": "D1", "description": "Mise en ligne décalée à fin mars", "mots_cles": [["mars"]]},
+    {"id": "D2", "description": "Les onze formulaires remplacés par un formulaire unique de demande", "mots_cles": [["formulaire"], ["unique", "seul"]]},
+    {"id": "D3", "description": "Chaque délibération publiée aussi en HTML", "mots_cles": [["deliberation"], ["html", "page", "web", "accessible"]]}
+  ],
+  "idees_ecartees": [
+    {"id": "N1", "description": "Assistant conversationnel sur la page d'accueil : écarté", "mots_cles": [["assistant", "chatbot", "conversationnel"]]}
+  ],
+  "actions": [
+    {"id": "A1", "description": "Corriger les contrastes des boutons", "mots_cles": [["contraste", "bouton"]], "qui": ["mathieu"], "echeance": [["janvier"]]},
+    {"id": "A2", "description": "Organiser des tests avec des usagers", "mots_cles": [["test", "usager"]], "qui": ["fatou"], "echeance": [["19"]]},
+    {"id": "A3", "description": "Présenter le nouveau calendrier au bureau municipal", "mots_cles": [["calendrier", "bureau municipal"]], "qui": ["isabelle"], "echeance": [["8 janvier", "08/01", "8/01"]]},
+    {"id": "A4", "description": "Relecture accessibilité du formulaire unique", "mots_cles": [["relecture", "relire"]], "qui": ["fatou"], "echeance": null}
+  ],
+  "points_en_suspens": [
+    {"id": "P1", "description": "Budget du nouvel audit d'accessibilité non validé", "mots_cles": [["budget", "audit"]]}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "decisions": [
+    {"id": "D1", "description": "Mise en production reportée au 19 janvier", "mots_cles": [["19 janvier", "19/01", "19 jan"]]},
+    {"id": "D2", "description": "Recette et démarrage sur trois services pilotes (cardiologie, dermatologie, ORL)", "mots_cles": [["pilote", "cardiologie", "dermatologie"]]},
+    {"id": "D3", "description": "Rappel par SMS 48 heures avant le rendez-vous", "mots_cles": [["sms", "rappel"], ["48"]]}
+  ],
+  "idees_ecartees": [
+    {"id": "N1", "description": "Activer le module de téléconsultation : proposé puis refusé", "mots_cles": [["teleconsultation"]]}
+  ],
+  "actions": [
+    {"id": "A1", "description": "Corriger les anomalies bloquantes", "mots_cles": [["anomalie", "correct", "bug"]], "qui": ["amelie"], "echeance": [["22"]]},
+    {"id": "A2", "description": "Rédiger les scénarios de recette des trois services", "mots_cles": [["scenario"]], "qui": ["julien"], "echeance": [["12"]]},
+    {"id": "A3", "description": "Finaliser l'analyse de risques", "mots_cles": [["risque"]], "qui": ["bertrand"], "echeance": [["production", "mep"]]},
+    {"id": "A4", "description": "Prévenir la direction générale du report", "mots_cles": [["direction", "preven", "previen", "inform"]], "qui": ["claire"], "echeance": [["demain"]]}
+  ],
+  "points_en_suspens": [
+    {"id": "P1", "description": "Certificat d'hébergeur de données de santé non reçu", "mots_cles": [["certificat", "hebergeur", "hebergement", "hds"]]},
+    {"id": "P2", "description": "Qui assure la formation des secrétaires", "mots_cles": [["formation"]]}
+  ]
+}

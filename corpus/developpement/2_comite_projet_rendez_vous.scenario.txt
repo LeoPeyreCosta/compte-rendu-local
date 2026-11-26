@@ -1,0 +1,29 @@
+titre: Comité de projet — prise de rendez-vous en ligne au centre hospitalier
+voix: CLAIRE=Hortense, JULIEN=Paul, AMELIE=Julie, BERTRAND=Paul-grave
+---
+CLAIRE: Bonjour à tous. On fait le point sur le projet de prise de rendez-vous en ligne. La mise en production est prévue le 5 janvier, et je vais être directe : je ne suis pas sûre qu'on soit prêts.
+CLAIRE: Amélie, où en est la recette de votre côté ?
+AMELIE: On a livré la version 2.3 la semaine dernière. Sur les 140 cas de test, 96 sont passés. Il reste 12 anomalies bloquantes, surtout sur l'annulation des rendez-vous et sur l'envoi des confirmations par courriel.
+JULIEN: Côté consultations, on a aussi remarqué que les créneaux des remplaçants n'apparaissent pas. Pour les secrétariats, c'est un vrai problème.
+CLAIRE: Avec 12 anomalies bloquantes, on ne peut pas ouvrir au public le 5 janvier. Je propose de décaler la mise en production au 19 janvier.
+BERTRAND: Je suis d'accord. De mon côté, l'analyse de risques n'est pas terminée non plus.
+CLAIRE: Bon. La mise en production est donc reportée au 19 janvier. Amélie, quand pouvez-vous corriger les anomalies bloquantes ?
+AMELIE: On peut livrer les corrections pour le 22 décembre.
+CLAIRE: Très bien, le 22 décembre. Deuxième point, le périmètre de la recette. Julien, tu proposais de commencer par quelques services ?
+JULIEN: Oui. Plutôt que d'ouvrir tout l'hôpital d'un coup, on commence par trois services pilotes : la cardiologie, la dermatologie et l'ORL. Ce sont des services volontaires, avec des secrétariats qui connaissent bien l'outil actuel.
+CLAIRE: Ça me semble sage. On valide : recette et démarrage sur trois services pilotes, cardiologie, dermatologie et ORL, puis généralisation au printemps. Julien, tu peux écrire les scénarios de recette pour ces trois services ?
+JULIEN: Oui, je les rédige pour le vendredi 12 décembre.
+AMELIE: Je voudrais aussi proposer quelque chose. Notre logiciel a un module de téléconsultation. On pourrait l'activer en même temps, ça ne coûte presque rien de plus.
+CLAIRE: Non. La téléconsultation n'est pas dans le périmètre du marché, et on a déjà assez de difficultés avec la prise de rendez-vous. On ne l'ajoute pas dans ce projet.
+BERTRAND: Je confirme, il faudrait une analyse de sécurité complète, ce n'est pas le moment.
+CLAIRE: Troisième point, les rappels aux patients. Les secrétariats demandent un rappel par SMS pour réduire les rendez-vous non honorés.
+JULIEN: Aujourd'hui, on a environ 8 pour cent de patients qui ne viennent pas. Un rappel la veille, ce serait déjà bien.
+AMELIE: Le logiciel sait envoyer un SMS 48 heures avant, ou 24 heures avant.
+CLAIRE: On part sur un SMS de rappel 48 heures avant le rendez-vous. C'est décidé.
+BERTRAND: Pour les SMS, il faut que le prestataire d'envoi soit déclaré dans le registre des traitements. Et j'ai une question plus importante : l'hébergement des données. Amélie, on n'a toujours pas reçu votre certificat d'hébergeur de données de santé.
+AMELIE: Je sais, notre service juridique doit me l'envoyer. Je n'ai pas de date.
+BERTRAND: Sans ce certificat, je ne peux pas valider. Je finalise l'analyse de risques avant la mise en production, mais il me faut ce document.
+CLAIRE: On garde la question du certificat ouverte, c'est un point bloquant à suivre. De mon côté, je préviens la direction générale du report dès demain matin.
+JULIEN: Et la formation des secrétaires ? Qui la fait, nous ou l'éditeur ?
+CLAIRE: Je n'ai pas encore tranché, ça dépend du budget formation. On verra au prochain comité.
+CLAIRE: Je résume : mise en production le 19 janvier, trois services pilotes, rappel par SMS 48 heures avant. Amélie corrige les anomalies pour le 22 décembre, Julien écrit les scénarios pour le 12, Bertrand finalise l'analyse de risques, et je préviens la direction demain. Merci à tous.
