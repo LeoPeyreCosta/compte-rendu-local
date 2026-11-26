@@ -27,7 +27,7 @@ transcription qui le justifie, et le code vérifie que ce passage existe.
 
 Réunion fictive de 4 minutes (quatre participants, voix de synthèse),
 traitée par `greffier traiter 1_ccas_grand_froid.wav` : transcription en
-5 secondes, rédaction en une dizaine de secondes. Extrait du compte rendu :
+5 secondes, rédaction en 7 secondes environ. Extrait du compte rendu :
 
 ```markdown
 ## Décisions
@@ -71,7 +71,7 @@ l'association « Main Tendue » : le compte rendu reprend l'erreur.
   faster-whisper (transcription.py)          GPU si disponible, sinon processeur
         │   transcription horodatée
         ▼
-  Modèle de langue local (redaction.py)      Ollama, localhost:11434
+  Modèle de langue local (redaction.py)      Ollama, 127.0.0.1:11434
         │   sujets, décisions, actions (quoi, qui, échéance),
         │   points en suspens, chacun avec une citation
         │   sortie imposée par un schéma JSON, température 0
@@ -109,7 +109,7 @@ Quelques choix :
 
 - **L'audio et la transcription restent sur la machine.** La transcription
   n'est envoyée qu'au serveur Ollama indiqué par `--url` (par défaut
-  `http://localhost:11434`). Si `--url` désigne une autre machine, elle y
+  `http://127.0.0.1:11434`). Si `--url` désigne une autre machine, elle y
   transite : à réserver à un serveur maîtrisé.
 - **Modèles téléchargés, pas les réunions.** Au premier usage,
   faster-whisper télécharge le modèle de transcription depuis Hugging Face
@@ -364,7 +364,15 @@ Mesures faites sur :
 - faster-whisper 1.2.1, modèle `large-v3-turbo` en float16 : 12 minutes
   d'audio transcrites en 12 à 13 secondes ;
 - Ollama 0.40.12, `mistral` 7B quantifié (Q4_K_M), contexte de 8 192
-  jetons : environ 9 secondes de rédaction par réunion de 4 minutes.
+  jetons : 7 à 8 secondes de rédaction par réunion de 4 minutes (23 s pour
+  les 3 réunions du développement).
+
+Ces durées de rédaction ont été mesurées après avoir remplacé `localhost`
+par `127.0.0.1` dans l'adresse d'Ollama : sous Windows, `localhost` essaie
+d'abord l'IPv6 (`::1`), où Ollama n'écoute pas, et chaque requête perdait
+environ 2 secondes (9 secondes par réunion auparavant). Le corpus de
+développement a été re-mesuré à cette occasion, sur l'audio propre :
+résultats identiques.
 
 La transcription est terminée et sa mémoire libérée avant l'appel au modèle
 de langue, qui dispose ainsi de toute la mémoire de la carte. Sans carte

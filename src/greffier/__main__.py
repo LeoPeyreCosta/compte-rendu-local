@@ -117,7 +117,7 @@ def main(argv: list[str] | None = None) -> None:
     )
     llm = argparse.ArgumentParser(add_help=False)
     llm.add_argument("--modele", default="mistral", help="modèle Ollama (défaut : mistral)")
-    llm.add_argument("--url", default="http://localhost:11434", help="adresse du serveur Ollama")
+    llm.add_argument("--url", default="http://127.0.0.1:11434", help="adresse du serveur Ollama")
     llm.add_argument("--taille-bloc", type=int, default=12_000,
                      help="caractères de transcription envoyés au modèle à la fois")
     audio = argparse.ArgumentParser(add_help=False)

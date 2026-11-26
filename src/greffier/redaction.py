@@ -65,7 +65,10 @@ class ClientLLM(Protocol):
 @dataclass
 class ClientOllama:
     modele: str = "mistral"
-    url: str = "http://localhost:11434"
+    #: 127.0.0.1 plutôt que localhost : sous Windows, localhost essaie d'abord
+    #: l'IPv6 (::1), où Ollama n'écoute pas, et chaque requête perd environ
+    #: 2 secondes avant de se rabattre sur l'IPv4.
+    url: str = "http://127.0.0.1:11434"
     contexte: int = 8192  # jetons ; la fenêtre par défaut d'Ollama (4096) est trop courte
     delai: float = 600.0
 
