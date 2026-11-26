@@ -1,0 +1,26 @@
+titre: Réunion de chantier — rénovation énergétique de l'école Pasteur
+voix: ROMAIN=Paul, ELODIE=Julie, NICOLAS=Paul-grave, BEATRICE=Hortense
+---
+ROMAIN: Bonjour à tous. Réunion de chantier numéro 6 pour la rénovation de l'école Pasteur. Élodie représente le cabinet d'architectes, Nicolas l'entreprise de charpente, et Béatrice, la directrice de l'école, est avec nous aujourd'hui.
+ROMAIN: Premier point, le planning. Nicolas, où en êtes-vous ?
+NICOLAS: On a pris deux semaines de retard à cause de la pluie. La dépose de l'ancienne toiture ne peut pas se faire avec les enfants dans les classes du dessous, c'est trop bruyant et il y a de la poussière.
+BEATRICE: Je confirme, la semaine dernière, on a dû déplacer deux classes à la bibliothèque.
+ELODIE: La seule période sans élèves avant l'été, ce sont les vacances de février.
+ROMAIN: Alors c'est décidé : la dépose de la toiture se fera pendant les vacances de février. Nicolas, vous pouvez nous envoyer le planning révisé ?
+NICOLAS: Oui, je vous l'envoie d'ici mercredi.
+ROMAIN: Deuxième point, l'isolant. Élodie, vous deviez comparer les devis.
+ELODIE: Nous avons deux propositions : la laine de verre, la moins chère, et la fibre de bois, environ 12 pour cent plus chère, mais bien meilleure en été contre la chaleur.
+BEATRICE: Les classes du premier étage dépassent 30 degrés dès le mois de juin. Pour nous, le confort d'été compte beaucoup.
+ROMAIN: On retient la fibre de bois. Le surcoût reste dans l'enveloppe des imprévus.
+NICOLAS: Il faudrait quand même une validation écrite de la mairie avant que je commande.
+ROMAIN: Élodie, vous préparez l'avenant au marché pour la fibre de bois ?
+ELODIE: Je le prépare pour la fin de la semaine prochaine.
+NICOLAS: Une autre idée : pour rattraper le retard, on pourrait fermer l'école une semaine en mars et travailler en continu.
+BEATRICE: Ce n'est pas possible. Les familles ne peuvent pas faire garder leurs enfants une semaine entière, et l'inspection refusera.
+ROMAIN: Non, on ne ferme pas l'école. On garde le travail pendant les vacances.
+ROMAIN: Troisième point, la sécurité. La palissade du côté de la cour a été déplacée hier, et il reste un passage où un enfant peut se glisser.
+NICOLAS: C'est notre faute. Je la fais reposer dès demain matin, avant l'arrivée des élèves.
+BEATRICE: De mon côté, je préviens les parents par un mot dans les cahiers, pour qu'ils passent par l'entrée de la rue Voltaire pendant les travaux.
+ROMAIN: Très bien. Une dernière question reste ouverte : le désamiantage des faux plafonds. Le diagnostic n'est pas revenu, on ne sait pas s'il y a de l'amiante.
+ELODIE: Le laboratoire nous promet les résultats, mais sans date.
+ROMAIN: On ne peut rien décider tant qu'on n'a pas le diagnostic. On en reparlera à la prochaine réunion. Merci à tous.

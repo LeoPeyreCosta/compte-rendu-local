@@ -1,0 +1,20 @@
+{
+  "decisions": [
+    {"id": "D1", "description": "Retour à l'ancien certificat, valide encore dix jours", "mots_cles": [["ancien", "retour", "precedent"]]},
+    {"id": "D2", "description": "Comptes rendus de sortie envoyés par courrier, médecin traitant prévenu par téléphone", "mots_cles": [["courrier", "postal", "telephone"]]},
+    {"id": "D3", "description": "Déclaration de l'incident à l'agence régionale de santé", "mots_cles": [["declar"]]},
+    {"id": "D4", "description": "Nouvelle mise à jour du certificat le mardi 16 décembre à 20 heures", "mots_cles": [["16"]]}
+  ],
+  "idees_ecartees": [
+    {"id": "N1", "description": "Désactiver la vérification du certificat : proposé puis refusé", "mots_cles": [["desactiv", "verification"]]}
+  ],
+  "actions": [
+    {"id": "A1", "description": "Revenir à l'ancien certificat", "mots_cles": [["ancien", "retour", "precedent"]], "qui": ["olivier"], "echeance": [["apres-midi", "apres midi", "17"]]},
+    {"id": "A2", "description": "Organiser l'envoi postal et les appels avec les secrétariats", "mots_cles": [["secretariat", "courrier", "sortie"]], "qui": ["marie"], "echeance": [["matin"]]},
+    {"id": "A3", "description": "Déclarer l'incident à l'agence régionale de santé", "mots_cles": [["declar"]], "qui": ["sandrine"], "echeance": [["soir"]]},
+    {"id": "A4", "description": "Contacter le fournisseur pour préparer la nouvelle intervention", "mots_cles": [["fournisseur", "intervention"]], "qui": ["franck"], "echeance": [["demain"]]}
+  ],
+  "points_en_suspens": [
+    {"id": "P1", "description": "Faut-il prévenir les patients dont le compte rendu est en retard ?", "mots_cles": [["patient", "prevenir", "informer"]]}
+  ]
+}

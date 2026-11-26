@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {"id": "D1", "description": "Dépose de la toiture pendant les vacances de février", "mots_cles": [["fevrier", "vacances"]]},
+    {"id": "D2", "description": "Isolant en fibre de bois retenu", "mots_cles": [["fibre", "bois"]]}
+  ],
+  "idees_ecartees": [
+    {"id": "N1", "description": "Fermer l'école une semaine en mars : proposé puis refusé", "mots_cles": [["fermer", "fermeture"]]}
+  ],
+  "actions": [
+    {"id": "A1", "description": "Envoyer le planning révisé", "mots_cles": [["planning"]], "qui": ["nicolas"], "echeance": [["mercredi"]]},
+    {"id": "A2", "description": "Préparer l'avenant au marché pour la fibre de bois", "mots_cles": [["avenant", "marche"]], "qui": ["elodie"], "echeance": [["semaine prochaine"]]},
+    {"id": "A3", "description": "Faire reposer la palissade", "mots_cles": [["palissade", "cloture", "barriere"]], "qui": ["nicolas"], "echeance": [["demain"]]},
+    {"id": "A4", "description": "Prévenir les parents de passer par l'entrée de la rue Voltaire", "mots_cles": [["parent", "famille", "voltaire"]], "qui": ["beatrice"], "echeance": null}
+  ],
+  "points_en_suspens": [
+    {"id": "P1", "description": "Désamiantage des faux plafonds : diagnostic attendu", "mots_cles": [["amiante", "desamiantage", "diagnostic"]]}
+  ]
+}

@@ -1,0 +1,22 @@
+titre: Cellule de crise informatique — panne de la messagerie sécurisée du centre hospitalier
+voix: SANDRINE=Hortense, OLIVIER=Paul, MARIE=Julie-vive, FRANCK=Paul-grave
+---
+SANDRINE: Bonjour à tous. On se réunit parce que la messagerie sécurisée de santé ne fonctionne plus depuis hier 16 heures. Les comptes rendus ne partent plus vers les médecins de ville. Olivier, qu'est-ce qu'on sait ?
+OLIVIER: La panne vient de la mise à jour du certificat du serveur, installée hier après-midi. Le nouveau certificat est refusé par l'annuaire national. Le fournisseur reconnaît le problème mais ne donne pas de date de correction.
+MARIE: Côté secrétariats, on a déjà 340 comptes rendus en attente. Certains concernent des sorties d'hospitalisation, avec des traitements à adapter.
+FRANCK: Une solution rapide : on pourrait désactiver la vérification du certificat sur notre serveur, le temps que le fournisseur corrige.
+OLIVIER: Je suis contre. Sans vérification, on enverrait des données de santé sans garantie sur le destinataire.
+SANDRINE: Je suis d'accord avec Olivier. On ne désactive pas la vérification, c'est exclu.
+SANDRINE: En revanche, on revient à l'ancien certificat, qui est valide encore dix jours. Olivier, tu peux faire le retour arrière ?
+OLIVIER: Oui, je le fais cet après-midi, avant 17 heures.
+MARIE: Et les comptes rendus urgents, en attendant ?
+SANDRINE: Pour les sorties d'hospitalisation, on les envoie par courrier postal et on prévient le médecin traitant par téléphone. Marie, tu organises ça avec les secrétariats ?
+MARIE: D'accord, je commence par les sorties de la semaine, dès ce matin.
+FRANCK: Il faudra aussi déclarer l'incident à l'agence régionale de santé, puisque l'envoi des comptes rendus a été interrompu.
+SANDRINE: C'est décidé, on déclare l'incident. Moi, je fais la déclaration avant ce soir.
+OLIVIER: Il faudra aussi refaire la mise à jour du certificat proprement, avec le fournisseur, avant que l'ancien expire.
+SANDRINE: On fixe la nouvelle tentative au mardi 16 décembre, en dehors des heures de consultation, à 20 heures. Franck, tu prends contact avec le fournisseur pour préparer cette intervention ?
+FRANCK: Je les appelle demain matin.
+MARIE: Une question : faut-il prévenir les patients dont le compte rendu est en retard ?
+SANDRINE: Je ne sais pas encore. Il faut demander l'avis de la direction des soins et du délégué à la protection des données. On garde la question ouverte.
+SANDRINE: Je résume. Retour à l'ancien certificat aujourd'hui, courrier et téléphone pour les sorties, déclaration à l'agence régionale de santé, nouvelle tentative le 16 décembre. Merci à tous.

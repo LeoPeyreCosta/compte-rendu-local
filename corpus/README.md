@@ -10,12 +10,18 @@ Les personnes, les services, les projets et les échanges sont inventés.
 Les sigles et organismes publics cités (CCAS, Météo-France) le sont dans un
 rôle générique.
 
-## Deux sous-corpus
+## Trois sous-corpus
 
 | Dossier | Réunions | Rôle |
 |---|---:|---|
 | `developpement/` | 3 | mise au point du code et de la méthode de mesure |
 | `controle/` | 2 | écrit et annoté après le gel du code, évalué tel quel |
+| `controle-2/` | 2 | second contrôle : écrit après la correction de la transcription tirée du premier, évalué une seule fois |
+
+La correction de la transcription (`condition_on_previous_text=False`) a été
+tirée du premier contrôle, dont la seconde mesure n'est donc plus
+indépendante : le second contrôle (une réunion de chantier, une cellule de
+crise informatique à l'hôpital) donne une mesure du code tel qu'il est.
 
 Les chiffres de `developpement/` sont optimistes par construction : on a
 corrigé ce qu'on y a vu échouer. Ceux de `controle/` donnent une meilleure
