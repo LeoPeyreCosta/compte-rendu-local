@@ -14,3 +14,7 @@ dist/
 enregistrements/
 *.transcription.txt
 *.compte-rendu.md
+
+# Mesure de couverture
+.coverage
+htmlcov/
