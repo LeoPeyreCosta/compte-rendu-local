@@ -108,3 +108,18 @@ def test_ligne_de_commande_rediger(tmp_path, monkeypatch, client_factice):
     compte_rendu = (tmp_path / "reunion.compte-rendu.md").read_text(encoding="utf-8")
     assert compte_rendu.startswith("# Compte rendu : CCAS")
     assert "- Plan grand froid" in compte_rendu
+
+
+def test_reunions_bout_a_bout(client_factice):
+    client = client_factice(reponse(decisions=[
+        {"texte": "L'accueil de jour reste ouvert jusqu'à 21 heures",
+         "citation": "Donc c'est décidé : pendant toute la durée du plan grand froid, l'accueil de jour reste ouvert jusqu'à 21 heures."},
+    ]))
+    rapport = evaluer_corpus(
+        [CORPUS / "developpement", CORPUS / "controle"], client, source="reference", bout_a_bout=True
+    )
+    assert [r.nom for r in rapport.reunions] == ["5 réunions bout à bout"]
+    longue = rapport.reunions[0]
+    assert longue.decisions == (1, 15)
+    assert "1_ccas_grand_froid/D2 : Deux maraudes par soir, à 19 heures et à 23 heures" in longue.manques
+    assert len(client.blocs) >= 2  # la longue réunion est découpée en plusieurs blocs

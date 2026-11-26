@@ -37,7 +37,7 @@ import re
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Callable
+from typing import Callable, TypeVar
 
 from .compte_rendu import CompteRendu, Rejet
 from .redaction import ClientLLM
@@ -81,12 +81,15 @@ def correspond(description: str, groupes: list[list[str]]) -> bool:
     )
 
 
+T = TypeVar("T")
+
+
 def apparier(
-    attendus: list[dict], produits: list, description: Callable[[object], str]
-) -> tuple[dict[str, object], list]:
+    attendus: list[dict], produits: list[T], description: Callable[[T], str]
+) -> tuple[dict[str, T], list[T]]:
     """Associe chaque élément attendu au premier élément produit qui lui
     correspond et n'est pas déjà pris. Renvoie les paires et les restes."""
-    paires: dict[str, object] = {}
+    paires: dict[str, T] = {}
     libres = list(produits)
     for attendu in attendus:
         for produit in libres:
@@ -122,13 +125,13 @@ class RapportReunion:
     duree_audio: float = 0.0
     duree_transcription: float = 0.0
     duree_redaction: float = 0.0
-    decisions: tuple[int, int] = (0, 0)  # trouvées, attendues
-    actions: tuple[int, int] = (0, 0)
+    decisions: tuple[int, ...] = (0, 0)  # trouvées, attendues
+    actions: tuple[int, ...] = (0, 0)
     #: Pour les actions trouvées : justes, non précisés, faux.
-    responsables: tuple[int, int, int] = (0, 0, 0)
+    responsables: tuple[int, ...] = (0, 0, 0)
     #: Idem, pour les actions trouvées dont l'échéance est annotée.
-    echeances: tuple[int, int, int] = (0, 0, 0)
-    points: tuple[int, int] = (0, 0)
+    echeances: tuple[int, ...] = (0, 0, 0)
+    points: tuple[int, ...] = (0, 0)
     fausses_decisions: list[str] = field(default_factory=list)
     refus_rapportes: list[str] = field(default_factory=list)
     manques: list[str] = field(default_factory=list)
@@ -155,7 +158,7 @@ class RapportCorpus:
     source: str
     reunions: list[RapportReunion] = field(default_factory=list)
 
-    def total(self, attribut: str) -> tuple[int, int]:
+    def total(self, attribut: str) -> tuple[int, ...]:
         return _somme([getattr(r, attribut) for r in self.reunions])
 
     def en_markdown(self) -> str:
@@ -204,20 +207,20 @@ class RapportCorpus:
 def evaluer_compte_rendu(nom: str, compte_rendu: CompteRendu, attendu: dict) -> RapportReunion:
     rapport = RapportReunion(nom)
 
-    decisions, restes = apparier(attendu["decisions"], compte_rendu.decisions, lambda d: d.texte)
+    decisions, decisions_en_trop = apparier(attendu["decisions"], compte_rendu.decisions, lambda d: d.texte)
     rapport.decisions = (len(decisions), len(attendu["decisions"]))
-    for produit in restes:
+    for decision in decisions_en_trop:
         ecartee = next(
-            (n for n in attendu.get("idees_ecartees", []) if correspond(produit.texte, n["mots_cles"])), None
+            (n for n in attendu.get("idees_ecartees", []) if correspond(decision.texte, n["mots_cles"])), None
         )
         if ecartee is None:
-            rapport.non_attendus.append(f"Décision : {produit.texte}")
-        elif presente_comme_refusee(produit.texte):
-            rapport.refus_rapportes.append(f"{ecartee['id']} : {produit.texte}")
+            rapport.non_attendus.append(f"Décision : {decision.texte}")
+        elif presente_comme_refusee(decision.texte):
+            rapport.refus_rapportes.append(f"{ecartee['id']} : {decision.texte}")
         else:
-            rapport.fausses_decisions.append(f"{ecartee['id']} : {produit.texte}")
+            rapport.fausses_decisions.append(f"{ecartee['id']} : {decision.texte}")
 
-    actions, restes = apparier(attendu["actions"], compte_rendu.actions, lambda a: a.quoi)
+    actions, actions_en_trop = apparier(attendu["actions"], compte_rendu.actions, lambda a: a.quoi)
     rapport.actions = (len(actions), len(attendu["actions"]))
     responsables, echeances = [0, 0, 0], [0, 0, 0]
     for a in attendu["actions"]:
@@ -237,62 +240,93 @@ def evaluer_compte_rendu(nom: str, compte_rendu: CompteRendu, attendu: dict) -> 
                 )
     rapport.responsables = tuple(responsables)
     rapport.echeances = tuple(echeances)
-    rapport.non_attendus += [f"Action : {a.quoi}" for a in restes]
+    rapport.non_attendus += [f"Action : {action.quoi}" for action in actions_en_trop]
 
-    points, restes = apparier(attendu["points_en_suspens"], compte_rendu.points_en_suspens, lambda p: p.texte)
+    points, points_en_trop = apparier(
+        attendu["points_en_suspens"], compte_rendu.points_en_suspens, lambda p: p.texte
+    )
     rapport.points = (len(points), len(attendu["points_en_suspens"]))
-    rapport.non_attendus += [f"Point en suspens : {p.texte}" for p in restes]
+    rapport.non_attendus += [f"Point en suspens : {point.texte}" for point in points_en_trop]
 
-    for rubrique, trouves in (("decisions", decisions), ("actions", actions), ("points_en_suspens", points)):
-        rapport.manques += [f"{a['id']} : {a['description']}" for a in attendu[rubrique] if a["id"] not in trouves]
+    trouves = {"decisions": set(decisions), "actions": set(actions), "points_en_suspens": set(points)}
+    for rubrique, identifiants in trouves.items():
+        rapport.manques += [
+            f"{a['id']} : {a['description']}" for a in attendu[rubrique] if a["id"] not in identifiants
+        ]
     rapport.rejets = list(compte_rendu.rejets)
     rapport.corrections = list(compte_rendu.corrections)
     return rapport
 
 
+def mettre_bout_a_bout(
+    reunions: list[tuple[str, str, Transcription, dict, str]],
+) -> tuple[str, str, Transcription, dict, str]:
+    """Une seule longue réunion faite de plusieurs : transcriptions mises à la
+    suite (horodatages décalés), attendus réunis (identifiants préfixés par le
+    nom de la réunion). Sert à éprouver le découpage en blocs et la fusion des
+    doublons, qu'une réunion de quelques minutes ne sollicite pas."""
+    segments: list[Segment] = []
+    attendu: dict[str, list] = {"decisions": [], "idees_ecartees": [], "actions": [], "points_en_suspens": []}
+    decalage, duree_calcul = 0.0, 0.0
+    for nom, _, transcription, attendu_reunion, _ in reunions:
+        for s in transcription.segments:
+            segments.append(Segment(s.debut + decalage, s.fin + decalage, s.texte) if s.debut >= 0 else s)
+        decalage += transcription.duree_audio
+        duree_calcul += transcription.duree_calcul
+        for rubrique, elements in attendu_reunion.items():
+            attendu[rubrique] += [{**e, "id": f"{nom}/{e['id']}"} for e in elements]
+    longue = Transcription(segments, duree_audio=decalage, duree_calcul=duree_calcul)
+    nom = f"{len(reunions)} réunions bout à bout"
+    return nom, "Réunions bout à bout", longue, attendu, "\n".join(r[4] for r in reunions)
+
+
 def evaluer_corpus(
-    dossier: str | Path,
+    dossier: str | Path | list[str | Path],
     client: ClientLLM,
     source: str = "propre",
     transcripteur: Transcripteur | None = None,
+    bout_a_bout: bool = False,
+    taille_bloc: int = 12_000,
 ) -> RapportCorpus:
-    """Évalue chaque réunion du dossier. Avec ``source="reference"``, le
-    compte rendu est rédigé à partir du texte exact du scénario : on mesure
-    alors le modèle de langue seul, sans les erreurs de transcription."""
+    """Évalue chaque réunion du ou des dossiers. Avec ``source="reference"``,
+    le compte rendu est rédigé à partir du texte exact du scénario : on mesure
+    alors le modèle de langue seul, sans les erreurs de transcription. Avec
+    ``bout_a_bout``, toutes les réunions forment une seule longue réunion."""
     if source not in SOURCES:
         raise ValueError(f"source inconnue : {source}")
-    dossier = Path(dossier)
+    dossiers = [Path(d) for d in (dossier if isinstance(dossier, (list, tuple)) else [dossier])]
     rapport = RapportCorpus(source)
-    travaux: list[tuple[str, str, Transcription, dict]] = []
-    for chemin in sorted(dossier.glob("*.scenario.txt")):
-        nom = chemin.name.removesuffix(".scenario.txt")
-        scenario = lire_scenario(chemin)
-        attendu = json.loads((dossier / f"{nom}.attendu.json").read_text(encoding="utf-8"))
-        if source == "reference":
-            transcription = Transcription([Segment(-1.0, -1.0, r.texte) for r in scenario.repliques])
-        else:
-            if transcripteur is None:
-                raise ValueError("un transcripteur est nécessaire pour évaluer à partir de l'audio")
-            audio = dossier / (f"{nom}.wav" if source == "propre" else f"{nom}.bruit.wav")
-            if not audio.exists():
-                raise FileNotFoundError(f"{audio} absent : lancez outils/generer_audio.py {dossier}")
-            transcription = transcripteur.transcrire(audio)
-        travaux.append((nom, scenario.titre, transcription, attendu))
-        rapport.reunions.append(RapportReunion(nom))
+    travaux: list[tuple[str, str, Transcription, dict, str]] = []
+    for dossier in dossiers:
+        for chemin in sorted(dossier.glob("*.scenario.txt")):
+            nom = chemin.name.removesuffix(".scenario.txt")
+            scenario = lire_scenario(chemin)
+            attendu = json.loads((dossier / f"{nom}.attendu.json").read_text(encoding="utf-8"))
+            if source == "reference":
+                transcription = Transcription([Segment(-1.0, -1.0, r.texte) for r in scenario.repliques])
+            else:
+                if transcripteur is None:
+                    raise ValueError("un transcripteur est nécessaire pour évaluer à partir de l'audio")
+                audio = dossier / (f"{nom}.wav" if source == "propre" else f"{nom}.bruit.wav")
+                if not audio.exists():
+                    raise FileNotFoundError(f"{audio} absent : lancez outils/generer_audio.py {dossier}")
+                transcription = transcripteur.transcrire(audio)
+            travaux.append((nom, scenario.titre, transcription, attendu, scenario.texte))
 
     # Toute la transcription d'abord, puis la mémoire graphique est rendue au modèle de langue.
     if transcripteur is not None and hasattr(transcripteur, "liberer"):
         transcripteur.liberer()
+    if bout_a_bout:
+        travaux = [mettre_bout_a_bout(travaux)]
 
-    for i, (nom, titre, transcription, attendu) in enumerate(travaux):
+    for nom, titre, transcription, attendu, reference in travaux:
         depart = time.perf_counter()
-        compte_rendu = rediger(transcription, client, titre)
+        compte_rendu = rediger(transcription, client, titre, taille_bloc)
         reunion = evaluer_compte_rendu(nom, compte_rendu, attendu)
         reunion.duree_redaction = time.perf_counter() - depart
         reunion.duree_audio = transcription.duree_audio
         reunion.duree_transcription = transcription.duree_calcul
         if source != "reference":
-            scenario = lire_scenario(dossier / f"{nom}.scenario.txt")
-            reunion.erreurs_mots, reunion.mots_reference = erreurs_de_mots(scenario.texte, transcription.texte)
-        rapport.reunions[i] = reunion
+            reunion.erreurs_mots, reunion.mots_reference = erreurs_de_mots(reference, transcription.texte)
+        rapport.reunions.append(reunion)
     return rapport

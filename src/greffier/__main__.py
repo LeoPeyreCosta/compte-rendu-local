@@ -55,7 +55,7 @@ def _transcrire(args: argparse.Namespace) -> tuple[Path, Transcription]:
 
 
 def _rediger(args: argparse.Namespace, source: Path, transcription: Transcription) -> None:
-    compte_rendu = rediger(transcription, _client(args), titre=args.titre or "")
+    compte_rendu = rediger(transcription, _client(args), titre=args.titre or "", taille_bloc=args.taille_bloc)
     sortie = Path(args.sortie) if args.sortie else _base(source).with_suffix(".compte-rendu.md")
     sortie.write_text(compte_rendu.en_markdown(), encoding="utf-8")
     print(
@@ -87,7 +87,9 @@ def _commande_traiter(args: argparse.Namespace) -> None:
 def _commande_evaluer(args: argparse.Namespace) -> None:
     client = _client(args)
     transcripteur = None if args.source == "reference" else _transcripteur(args)
-    rapport = evaluer_corpus(args.dossier, client, args.source, transcripteur)
+    rapport = evaluer_corpus(
+        args.dossier, client, args.source, transcripteur, args.bout_a_bout, args.taille_bloc
+    )
     print(rapport.en_markdown())
     if args.details:
         for r in rapport.reunions:
@@ -116,6 +118,8 @@ def main(argv: list[str] | None = None) -> None:
     llm = argparse.ArgumentParser(add_help=False)
     llm.add_argument("--modele", default="mistral", help="modèle Ollama (défaut : mistral)")
     llm.add_argument("--url", default="http://localhost:11434", help="adresse du serveur Ollama")
+    llm.add_argument("--taille-bloc", type=int, default=12_000,
+                     help="caractères de transcription envoyés au modèle à la fois")
     audio = argparse.ArgumentParser(add_help=False)
     audio.add_argument("--modele-whisper", default="large-v3-turbo", help="modèle de transcription")
     audio.add_argument("--appareil", default="auto", choices=("auto", "cuda", "cpu"))
@@ -139,7 +143,9 @@ def main(argv: list[str] | None = None) -> None:
     p.set_defaults(fonction=_commande_traiter)
 
     p = sous.add_parser("evaluer", parents=[audio, llm], help="mesurer la qualité sur un corpus")
-    p.add_argument("dossier")
+    p.add_argument("dossier", nargs="+", help="un ou plusieurs dossiers de réunions")
+    p.add_argument("--bout-a-bout", action="store_true",
+                   help="traiter toutes les réunions comme une seule longue réunion")
     p.add_argument("--source", default="propre", choices=SOURCES,
                    help="reference : texte exact du scénario ; propre / bruit : audio transcrit")
     p.add_argument("--details", action="store_true")
