@@ -111,6 +111,19 @@ class TranscripteurWhisper:
 
         return "cuda" if ctranslate2.get_cuda_device_count() > 0 else "cpu"
 
+    def _decoder(self, chemin: Path):
+        segments, info = self._whisper.transcribe(
+            str(chemin),
+            language=self.langue,
+            vad_filter=True,  # les silences ne sont pas transcrits
+            # Conditionner chaque fenêtre de 30 s sur le texte déjà transcrit
+            # (réglage par défaut) a fait sauter une phrase entière en fin de
+            # réunion sur le corpus de contrôle. Sans ce conditionnement, elle
+            # est transcrite.
+            condition_on_previous_text=False,
+        )
+        return list(segments), info  # le calcul a lieu pendant le parcours
+
     def transcrire(self, chemin: Path) -> Transcription:
         _bibliotheques_cuda_pip()
         appareil = self._appareil_voulu()
@@ -118,16 +131,14 @@ class TranscripteurWhisper:
             self._charger(appareil)
         depart = time.perf_counter()
         try:
-            segments, info = self._whisper.transcribe(str(chemin), language=self.langue, vad_filter=True)
-            segments = list(segments)  # le calcul a lieu ici
+            segments, info = self._decoder(chemin)
         except RuntimeError as erreur:
             if appareil != "cuda" or self.appareil == "cuda":
                 raise
             # Carte présente mais bibliothèques CUDA absentes : on bascule sur le processeur.
             journal.warning("GPU inutilisable (%s) : transcription sur le processeur.", erreur)
             self._charger("cpu")
-            segments, info = self._whisper.transcribe(str(chemin), language=self.langue, vad_filter=True)
-            segments = list(segments)
+            segments, info = self._decoder(chemin)
         return Transcription(
             [Segment(s.start, s.end, s.text.strip()) for s in segments if s.text.strip()],
             duree_audio=info.duration,
