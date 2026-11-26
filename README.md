@@ -144,10 +144,12 @@ Chaque réunion est traitée trois fois : à partir du texte exact du scénario
 (le modèle de langue seul, sans erreurs de transcription), de l'audio propre
 et de l'audio bruité.
 
-Deux corpus : `developpement/` (3 réunions, 12 minutes) a servi à mettre au
+Trois corpus : `developpement/` (3 réunions, 12 minutes) a servi à mettre au
 point le code et la mesure ; ses chiffres sont optimistes. `controle/`
 (2 réunions, 7 minutes) a été écrit et versé après le gel du code (commit
-`072f993`), puis mesuré.
+`072f993`), puis mesuré ; la transcription a été corrigée d'après lui.
+`controle-2/` (2 réunions, 6 minutes), écrit après cette correction, en
+donne une mesure indépendante.
 
 ### Code actuel
 
@@ -220,6 +222,31 @@ quelques mots).
 huit mots, « jamais un pronom », distinguer tâche et décision) n'a rien
 apporté au total sur le développement et a ajouté une erreur de responsable
 sur l'audio bruité. La consigne d'origine a été gardée.
+
+### Second contrôle : une mesure indépendante du code corrigé
+
+Deux réunions nouvelles (réunion de chantier dans une école, cellule de crise
+informatique dans un hôpital), versées avant d'être mesurées (commit
+`d2d208e`), mesurées une seule fois, modèles rechargés :
+
+| Source | Erreurs de mots | Décisions | Fausses décisions | Actions | Responsable (juste / non précisé / faux) | Échéance (juste / non précisée / fausse) | Points en suspens |
+|---|---|---|---|---|---|---|---|
+| Texte exact | – | 6/6 | 0 | 4/8 | 4 / 0 / 0 | 4 / 0 / 0 | 1/2 |
+| Audio propre | 1,4 % | 6/6 | 0 | 5/8 | 4 / 1 / 0 | 5 / 0 / 0 | 2/2 |
+| Audio bruité | 2,0 % | 6/6 | 0 | 5/8 | 3 / 1 / 1 | 3 / 0 / 1 | 2/2 |
+
+- **Les décisions se confirment** : toutes retrouvées, aucune idée refusée
+  présentée comme adoptée (fermer l'école une semaine, désactiver la
+  vérification du certificat : les deux refus sont rapportés comme tels).
+- **Les actions restent le point faible** : 4 à 5 sur 8. Manquent surtout
+  les tâches qu'un participant s'attribue (« Je la fais reposer dès demain
+  matin », « De mon côté, je préviens les parents »).
+- **Une faiblesse de la vérification est apparue** : sur l'audio bruité,
+  le modèle a écrit « de mon côté » comme responsable, et la vérification
+  l'a gardé parce que ces mots figurent dans la transcription. Les formules
+  par lesquelles un participant se désigne lui-même (« de mon côté »,
+  « moi-même ») sont depuis écartées comme les pronoms ; le tableau
+  ci-dessus est celui d'avant cette correction.
 
 ### Réunion longue
 
