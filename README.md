@@ -98,7 +98,9 @@ Quelques choix :
   précisée » plutôt que d'être attribuée au hasard.
 - **Réunions longues.** La transcription est envoyée au modèle par blocs
   d'environ 12 000 caractères qui se chevauchent, puis les doublons sont
-  fusionnés.
+  fusionnés. Au-delà d'une dizaine de minutes, la qualité baisse nettement
+  (voir l'évaluation) : mieux vaut découper l'enregistrement par point de
+  l'ordre du jour.
 - **La citation ne prouve pas l'interprétation.** Un passage retrouvé
   prouve qu'il a été dit, pas que le modèle l'a bien compris. C'est pourquoi
   il est affiché à côté de chaque élément : la relecture va vite.
@@ -219,11 +221,44 @@ huit mots, « jamais un pronom », distinguer tâche et décision) n'a rien
 apporté au total sur le développement et a ajouté une erreur de responsable
 sur l'audio bruité. La consigne d'origine a été gardée.
 
-Pour reproduire, après `python outils/generer_audio.py corpus/controle` (Windows) :
+### Réunion longue
+
+Les réunions du corpus durent 3 à 4 minutes : elles tiennent dans un seul
+bloc, et le découpage n'est jamais sollicité. Pour l'éprouver, les 5
+réunions des deux corpus ont été mises bout à bout et traitées comme une
+seule réunion de 19,6 minutes (`--bout-a-bout`), à partir de l'audio propre
+transcrit :
+
+| | Réunions traitées une à une | Bout à bout, blocs de 12 000 caractères (réglage par défaut) | Blocs de 6 000 | Blocs de 3 000 |
+|---|---|---|---|---|
+| Décisions | 15/15 | 7/15 | 12/15 | 12/15 |
+| Fausses décisions | 0 | 0 | 0 | 0 |
+| Actions | 16/20 | 17/20 | 12/20 | 16/20 |
+| Responsable (juste / non précisé / faux) | 11 / 3 / 2 | 10 / 7 / 0 | 10 / 0 / 2 | 7 / 6 / 3 |
+| Points en suspens | 7/8 | 2/8 | 5/8 | 6/8 |
+
+- **Sur une longue réunion, le compte rendu perd beaucoup** : avec le
+  réglage par défaut, moins de la moitié des décisions et le quart des
+  points en suspens. Explication probable, non vérifiée : sur un long bloc,
+  mistral 7B relève à peu près autant d'éléments que sur une réunion de
+  4 minutes, alors que le bloc en contient trois fois plus.
+- **Des blocs plus petits retrouvent des décisions, au prix d'erreurs de
+  responsable** : une tâche se retrouve séparée de l'endroit où la personne
+  est nommée, et le modèle l'attribue à quelqu'un d'autre (3 responsables
+  faux avec des blocs de 3 000 caractères).
+- **Aucun réglage ne rattrape le traitement réunion par réunion.** Le
+  réglage par défaut est gardé (aucune attribution fausse ici), et la
+  recommandation est de découper un long enregistrement par point de l'ordre
+  du jour. Ces chiffres viennent d'un seul passage, sur des réunions qui
+  ont aussi servi au reste de l'évaluation.
+
+Pour reproduire, après `python outils/generer_audio.py corpus/developpement`
+et `python outils/generer_audio.py corpus/controle` (Windows) :
 
 ```sh
 greffier evaluer corpus/controle --source propre --details
 greffier evaluer corpus/controle --source reference   # modèle de langue seul, sans audio
+greffier evaluer corpus/developpement corpus/controle --bout-a-bout --taille-bloc 6000
 ```
 
 ## Installation
@@ -276,9 +311,11 @@ faite ailleurs).
   quelques mots et vont dans les deux sens.
 - **Corpus petits et courts** : 5 réunions de 3 à 4 minutes, écrites par
   l'auteur de l'outil. Les chiffres servent à repérer des erreurs et à
-  comparer des réglages, pas à garantir un taux. Le découpage des réunions
-  longues est testé par les tests unitaires, mais aucune réunion d'une heure
-  n'a été mesurée.
+  comparer des réglages, pas à garantir un taux.
+- **Réunions longues** : mises bout à bout (19,6 minutes), les mêmes
+  réunions donnent un compte rendu nettement moins complet (voir
+  l'évaluation). Une réunion d'une heure n'a pas été mesurée ; il faut
+  s'attendre à pire, et découper l'enregistrement.
 - **Pas d'identification des locuteurs.** Une tâche qu'un participant
   s'attribue reste « non précisée », ou, plus grave, est confiée à la
   personne nommée juste avant (mesuré ci-dessus). Une identification des
@@ -303,8 +340,9 @@ Mesures faites sur :
   jetons : environ 9 secondes de rédaction par réunion de 4 minutes.
 
 La transcription est terminée et sa mémoire libérée avant l'appel au modèle
-de langue, qui dispose ainsi de toute la mémoire de la carte. Sans carte graphique, les deux étapes fonctionnent sur le processeur,
-plus lentement (non mesuré ici).
+de langue, qui dispose ainsi de toute la mémoire de la carte. Sans carte
+graphique, les deux étapes fonctionnent sur le processeur, plus lentement
+(non mesuré ici).
 
 ## Structure
 
@@ -323,16 +361,32 @@ tests/               tests unitaires (sans GPU ni modèle)
 corpus/              réunions fictives, annotations, guide
 ```
 
-## Tests
+## Tests et qualité
 
 ```sh
 python -m pip install -e ".[dev]"
-python -m pytest
+python -m pytest --cov
 ```
 
-Les tests remplacent faster-whisper et le modèle de langue par de faux
-clients : ils tournent sans GPU, sans réseau, et dans la CI sur Python 3.10
-à 3.13.
+28 tests, sans GPU ni réseau : de faux clients remplacent faster-whisper et
+le modèle de langue. Le contrat avec Ollama (schéma, contexte de 8 192
+jetons) et le passage au processeur quand les bibliothèques CUDA manquent
+sont vérifiés sur des réponses simulées. La CI (Python 3.10 à 3.13) exécute
+aussi une analyse statique (pyflakes), une vérification des types (mypy) et
+exige au moins 85 % de couverture (91 % aujourd'hui).
+
+## Projets liés
+
+Quatre outils d'IA locale, construits et évalués de la même façon (corpus
+fictifs annotés, corpus de contrôle versé avant la mesure) :
+
+- [rag-local-souverain](https://github.com/LeoPeyreCosta/rag-local-souverain) :
+  interroger ses documents internes, avec une interface web accessible ;
+- [pseudonymisation-locale](https://github.com/LeoPeyreCosta/pseudonymisation-locale) :
+  masquer les données personnelles d'un document ;
+- [tri-demandes-local](https://github.com/LeoPeyreCosta/tri-demandes-local) :
+  orienter les demandes d'usagers d'une mairie et repérer les urgences ;
+- compte-rendu-local (ce dépôt).
 
 ## Licence
 
