@@ -1,0 +1,19 @@
+{
+  "decisions": [
+    {"id": "D1", "description": "Le paiement en ligne sort de la première version et passe en phase 2, en septembre", "mots_cles": [["paiement"]]},
+    {"id": "D2", "description": "Connexion par FranceConnect et par un compte local", "mots_cles": [["franceconnect", "france connect", "connexion", "compte local"]]},
+    {"id": "D3", "description": "Deux sessions de formation d'une demi-journée en janvier", "mots_cles": [["formation", "session"]]}
+  ],
+  "idees_ecartees": [
+    {"id": "N1", "description": "Réservation des gymnases par les associations : proposée puis refusée", "mots_cles": [["reservation", "reserver", "gymnase", "association", "salle"]]}
+  ],
+  "actions": [
+    {"id": "A1", "description": "Ouvrir les flux réseau vers l'environnement de recette", "mots_cles": [["flux", "pare-feu", "pare feu", "reseau", "acces"]], "qui": ["damien"], "echeance": [["15"]]},
+    {"id": "A2", "description": "Envoyer la liste des types d'actes et les modèles de courrier", "mots_cles": [["acte", "courrier", "modele"]], "qui": ["anne"], "echeance": [["vendredi"]]},
+    {"id": "A3", "description": "Envoyer le planning révisé", "mots_cles": [["planning"]], "qui": ["sabrina"], "echeance": [["lundi"]]},
+    {"id": "A4", "description": "Demander l'accord du directeur général pour FranceConnect", "mots_cles": [["accord", "directeur", "adhesion"]], "qui": ["laurent"], "echeance": [["semaine"]]}
+  ],
+  "points_en_suspens": [
+    {"id": "P1", "description": "Durée de conservation des pièces justificatives : question pour le délégué à la protection des données", "mots_cles": [["conserv", "justificati", "delegue", "protection des donnees", "garde"]]}
+  ]
+}

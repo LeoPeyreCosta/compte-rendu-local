@@ -1,0 +1,20 @@
+{
+  "decisions": [
+    {"id": "D1", "description": "Recours à l'intérim pour deux postes d'aides-soignants du 22 décembre au 2 janvier", "mots_cles": [["interim", "agence"]]},
+    {"id": "D2", "description": "Repas de Noël le dimanche 21 décembre, 60 places pour les familles", "mots_cles": [["repas", "noel"], ["21", "60"]]},
+    {"id": "D3", "description": "Seconde séance de vaccination le 9 décembre", "mots_cles": [["vaccin"], ["9", "seconde", "deuxieme", "nouvelle"]]}
+  ],
+  "idees_ecartees": [
+    {"id": "N1", "description": "Fermer l'unité protégée aux visites : proposé puis refusé", "mots_cles": [["fermer", "fermeture", "visite"]]}
+  ],
+  "actions": [
+    {"id": "A1", "description": "Appeler l'agence d'intérim", "mots_cles": [["interim", "agence"]], "qui": ["youssef"], "echeance": [["apres-midi", "apres midi", "aujourd"]]},
+    {"id": "A2", "description": "Commander les menus de fête au fournisseur", "mots_cles": [["menu", "commande", "fournisseur"]], "qui": ["gregoire"], "echeance": [["12"]]},
+    {"id": "A3", "description": "Écrire aux familles pour les inscriptions au repas", "mots_cles": [["famille", "inscription", "ecri"]], "qui": ["martine"], "echeance": [["semaine prochaine"]]},
+    {"id": "A4", "description": "Faire la liste des résidents non vaccinés", "mots_cles": [["liste", "vaccin"]], "qui": ["celine"], "echeance": [["jeudi"]]}
+  ],
+  "points_en_suspens": [
+    {"id": "P1", "description": "Remplacement du lave-linge : en attente de la subvention du conseil départemental", "mots_cles": [["lave-linge", "lave linge", "linge", "lingerie", "subvention", "machine"]]},
+    {"id": "P2", "description": "Chocolats apportés par les familles : à voir avec la diététicienne", "mots_cles": [["chocolat", "dieteti"]]}
+  ]
+}

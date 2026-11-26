@@ -1,0 +1,29 @@
+titre: Point d'avancement avec le prestataire — portail de démarches en ligne
+voix: LAURENT=Paul, SABRINA=Julie, ANNE=Hortense, DAMIEN=Paul-vive
+---
+LAURENT: Bonjour à tous. Sabrina, merci d'être venue. On fait le point mensuel sur le portail de démarches en ligne de l'agglomération.
+SABRINA: Merci. Je commence par l'état des lieux. Les démarches d'état civil sont développées : demande d'acte de naissance, de mariage et de décès. Les inscriptions périscolaires sont développées à 80 pour cent. Ce qui bloque, c'est le paiement en ligne.
+ANNE: Le paiement, c'est pourtant ce que les familles attendent le plus.
+SABRINA: Je comprends, mais la passerelle de paiement du Trésor public demande une convention qui n'est pas encore signée. Si on attend la convention, on décale toute l'ouverture.
+LAURENT: Je ne veux pas décaler l'ouverture du portail, elle est annoncée pour le 2 mars. On sort le paiement en ligne de la première version. Il passera dans la phase 2, en septembre.
+ANNE: Bon, si c'est la seule solution. Les familles continueront à payer en mairie jusqu'en septembre.
+LAURENT: C'est décidé. Deuxième point, la connexion des usagers.
+SABRINA: On a deux options : un compte local, avec identifiant et mot de passe, ou FranceConnect. Les deux sont prêtes techniquement.
+DAMIEN: FranceConnect, c'est mieux pour la sécurité, et les gens ont déjà leurs identifiants des impôts ou de l'assurance maladie.
+ANNE: Mais certaines personnes âgées n'ont aucun de ces comptes.
+LAURENT: Alors on propose les deux : FranceConnect, et un compte local pour ceux qui n'en ont pas. On retient cette solution.
+SABRINA: Très bien. De notre côté, il faudra ouvrir l'accès réseau entre notre serveur et votre environnement de recette. Aujourd'hui, votre pare-feu bloque les connexions.
+DAMIEN: Je m'en charge. Je fais l'ouverture des flux avant le 15 décembre.
+SABRINA: Merci Damien. J'ai besoin aussi de la liste complète des types d'actes, et des modèles de courrier que vous envoyez aux usagers.
+ANNE: Je vous envoie tout ça vendredi.
+SABRINA: Une suggestion : les associations sportives nous demandent de pouvoir réserver les gymnases sur le portail. On pourrait l'ajouter maintenant, le module existe déjà.
+LAURENT: Non, pas dans cette version. On a déjà assez à faire avec l'état civil et le périscolaire. Les réservations de salles ne sont pas prévues au marché.
+ANNE: Je préfère aussi qu'on stabilise d'abord ce qui existe.
+LAURENT: Dernier point, la formation des agents d'accueil.
+SABRINA: Nous proposons deux sessions d'une demi-journée en janvier, avec un support écrit.
+ANNE: Deux demi-journées, ça me paraît suffisant, si les agents peuvent s'entraîner ensuite sur l'environnement de recette.
+LAURENT: On valide les deux sessions de formation d'une demi-journée en janvier. Sabrina, vous nous envoyez le planning révisé avec la nouvelle répartition des phases ?
+SABRINA: Oui, je vous l'envoie lundi prochain.
+ANNE: Il me reste une question : combien de temps garde-t-on les pièces justificatives que les usagers déposent sur le portail ? Personne ne m'a répondu.
+LAURENT: Je ne sais pas. C'est une question pour le délégué à la protection des données. On la garde ouverte.
+LAURENT: De mon côté, je demande cette semaine l'accord du directeur général pour l'adhésion à FranceConnect. Merci à tous, à dans un mois.
