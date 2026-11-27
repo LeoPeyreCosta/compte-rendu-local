@@ -9,6 +9,26 @@ la transcription, un modèle de langue servi par [Ollama](https://ollama.com)
 pour la rédaction, et une vérification qui ne garde que ce qui a réellement
 été dit.
 
+**En bref**
+
+- **Mesuré** sur 7 réunions fictives (25 minutes lues par les voix de
+  synthèse de Windows), dont 4 de contrôle versées avant d'être mesurées ;
+  chacune contient une idée proposée puis refusée. Sur l'audio propre :
+  21 décisions retrouvées sur 21, aucune idée refusée présentée comme
+  adoptée, 21 actions sur 28, et 2 tâches confiées à la mauvaise personne
+  (les locuteurs ne sont pas identifiés). Whisper se trompe sur 1,4 à 4,6 %
+  des mots. Pour une réunion de 4 minutes : 5 secondes de transcription,
+  7 de rédaction, sur une RTX 3080.
+- **Lancer** : `pip install -e ".[audio]"`, `ollama pull mistral`, puis
+  `greffier traiter reunion.wav` ; le compte rendu (`.compte-rendu.md`)
+  cite sous chaque élément le passage de la transcription qui le justifie
+  ([Installation](#installation)).
+- **Limites** : audio de synthèse, bien plus propre qu'une vraie réunion ;
+  pas d'identification des locuteurs ; sur 20 minutes traitées d'un seul
+  tenant, 7 décisions sur 15 seulement sont retrouvées, d'où la
+  recommandation de découper par point de l'ordre du jour
+  ([Limites](#limites)).
+
 ## Le problème
 
 Réunions de service, comités de projet, réunions de synthèse : le compte
