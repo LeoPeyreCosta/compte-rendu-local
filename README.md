@@ -443,6 +443,11 @@ fictifs annotés, corpus de contrôle versé avant la mesure) :
   orienter les demandes d'usagers d'une mairie et repérer les urgences ;
 - compte-rendu-local (ce dépôt).
 
+Les trois premiers sont enchaînés dans
+[guichet-agents-local](https://github.com/LeoPeyreCosta/guichet-agents-local),
+qui traite les messages adressés à une mairie (orchestration LangGraph,
+serveur MCP, validation humaine avant tout envoi).
+
 ## Licence
 
 MIT
