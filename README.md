@@ -147,6 +147,10 @@ les limites.
 
 ## Évaluation
 
+Mesures faites sur une seule carte graphique grand public (RTX 3080,
+10 Go), avec des modèles qui tiennent dans sa mémoire : voir
+[Matériel](#matériel).
+
 Les mesures portent sur des réunions fictives écrites pour l'occasion, lues
 par les voix de synthèse de Windows et annotées à la main (voir
 [`corpus/README.md`](corpus/README.md)) :
@@ -398,6 +402,13 @@ La transcription est terminée et sa mémoire libérée avant l'appel au modèle
 de langue, qui dispose ainsi de toute la mémoire de la carte. Sans carte
 graphique, les deux étapes fonctionnent sur le processeur, plus lentement
 (non mesuré ici).
+
+**Des résultats liés à ce matériel.** Les mesures ont été faites avec les
+moyens disponibles : une seule carte graphique grand public de 10 Go, et des
+modèles de taille modeste qui tiennent dans cette mémoire (whisper `large-v3-turbo` et `mistral` 7B quantifié).
+Une installation professionnelle, avec plus de mémoire graphique, permettrait
+de faire tourner des modèles plus grands, dont on peut attendre de meilleurs
+résultats ; ce gain n'a pas été mesuré ici.
 
 ## Structure
 
