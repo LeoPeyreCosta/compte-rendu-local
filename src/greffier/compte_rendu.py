@@ -23,6 +23,8 @@ class Action:
     echeance: str
     citation: str
     instant: float | None = None
+    #: Le nom du responsable a été prononcé, mais loin du passage cité.
+    qui_a_verifier: bool = False
 
 
 @dataclass
@@ -70,7 +72,7 @@ class CompteRendu:
         if self.actions:
             lignes += ["| Action | Responsable | Échéance | Passage |", "|---|---|---|---|"]
             lignes += [
-                f"| {_cellule(a.quoi)} | {_cellule(a.qui) or 'non précisé'} "
+                f"| {_cellule(a.quoi)} | {_responsable(a)} "
                 f"| {_cellule(a.echeance) or 'non précisée'} "
                 f"| {horodatage(a.instant) if a.instant is not None else ''} |"
                 for a in self.actions
@@ -90,6 +92,12 @@ class CompteRendu:
 
 def _source(instant: float | None) -> str:
     return f" ({horodatage(instant)})" if instant is not None and instant >= 0 else ""
+
+
+def _responsable(action: Action) -> str:
+    if not action.qui:
+        return "non précisé"
+    return _cellule(action.qui) + (" (à vérifier)" if action.qui_a_verifier else "")
 
 
 def _cellule(texte: str) -> str:

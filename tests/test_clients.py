@@ -24,7 +24,8 @@ def test_requete_au_modele(monkeypatch):
     assert ClientOllama().proposer("On parle du budget.")["sujets"] == ["Budget"]
     corps = envois[0]
     assert corps["format"] == SCHEMA
-    assert corps["options"] == {"temperature": 0, "num_ctx": 8192}  # Ollama tronque à 4096 jetons sinon
+    # Ollama tronque à 4096 jetons sinon ; num_predict : pas de liste sans fin.
+    assert corps["options"] == {"temperature": 0, "num_ctx": 8192, "num_predict": 3000}
     assert corps["messages"][1]["content"].endswith("On parle du budget.")
 
 

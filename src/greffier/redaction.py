@@ -21,6 +21,16 @@ from .transcription import Segment, Transcription
 
 journal = logging.getLogger(__name__)
 
+#: Le modèle de langue ; voir « Choix du modèle » dans le README.
+MODELE = "ministral-3:8b"
+#: Caractères de transcription envoyés à la fois (une réunion de 6 minutes
+#: environ) : sur de plus longs extraits, le modèle oublie des décisions ; sur
+#: de plus courts, il perd le contexte et relève des détails.
+TAILLE_BLOC = 6_000
+#: Fin d'un bloc répétée au début du suivant, pour garder ensemble une
+#: demande et sa réponse.
+RECOUVREMENT = 600
+
 _TEXTE = {"type": "string"}
 _ELEMENT = {
     "type": "object",
@@ -64,13 +74,15 @@ class ClientLLM(Protocol):
 
 @dataclass
 class ClientOllama:
-    modele: str = "mistral"
+    modele: str = MODELE
     #: 127.0.0.1 plutôt que localhost : sous Windows, localhost essaie d'abord
     #: l'IPv6 (::1), où Ollama n'écoute pas, et chaque requête perd environ
     #: 2 secondes avant de se rabattre sur l'IPv4.
     url: str = "http://127.0.0.1:11434"
     contexte: int = 8192  # jetons ; la fenêtre par défaut d'Ollama (4096) est trop courte
     delai: float = 600.0
+    #: Sous sortie imposée, un modèle peut boucler sans fin sur une liste.
+    longueur_max: int = 3000
 
     def disponible(self) -> bool:
         try:
@@ -90,12 +102,41 @@ class ClientOllama:
                 ],
                 "format": SCHEMA,
                 "stream": False,
-                "options": {"temperature": 0, "num_ctx": self.contexte},
+                "options": {"temperature": 0, "num_ctx": self.contexte, "num_predict": self.longueur_max},
             },
             timeout=self.delai,
         )
         reponse.raise_for_status()
         return analyser_reponse(reponse.json()["message"]["content"])
+
+
+def lire_reponse_coupee(contenu: str) -> dict:
+    """Ce qu'il y a de complet dans un JSON interrompu au milieu (longueur
+    maximale atteinte) : l'élément commencé est abandonné, ceux d'avant sont
+    gardés."""
+    ouverts: list[str] = []
+    dans_chaine = echappe = False
+    reprise = ""  # le plus long début qui s'arrête sur un élément complet, refermé
+    for position, caractere in enumerate(contenu):
+        if dans_chaine:
+            if echappe:
+                echappe = False
+            elif caractere == "\\":
+                echappe = True
+            elif caractere == '"':
+                dans_chaine = False
+        elif caractere == '"':
+            dans_chaine = True
+        elif caractere in "{[":
+            ouverts.append("}" if caractere == "{" else "]")
+        elif caractere in "}]" and ouverts:
+            ouverts.pop()
+            reprise = contenu[: position + 1] + "".join(reversed(ouverts))
+    try:
+        donnees = json.loads(reprise[reprise.index("{"):]) if "{" in reprise else {}
+    except json.JSONDecodeError:
+        return {}
+    return donnees if isinstance(donnees, dict) else {}
 
 
 def analyser_reponse(contenu: str) -> dict:
@@ -107,8 +148,8 @@ def analyser_reponse(contenu: str) -> dict:
         try:
             donnees = json.loads(bloc.group()) if bloc else {}
         except json.JSONDecodeError:
-            journal.warning("Réponse du modèle illisible : %.80s", contenu)
-            donnees = {}
+            donnees = lire_reponse_coupee(contenu)
+            journal.warning("Réponse du modèle %s : %.80s", "coupée" if donnees else "illisible", contenu)
     if not isinstance(donnees, dict):
         donnees = {}
 
@@ -135,17 +176,23 @@ def analyser_reponse(contenu: str) -> dict:
     }
 
 
-def decouper(segments: list[Segment], taille: int = 12_000) -> list[list[Segment]]:
-    """Regroupe les segments en blocs d'environ ``taille`` caractères. Le
-    dernier segment d'un bloc est répété au début du suivant, pour ne pas
-    couper un échange en deux."""
+def decouper(segments: list[Segment], taille: int = TAILLE_BLOC, recouvrement: int = RECOUVREMENT) -> list[list[Segment]]:
+    """Regroupe les segments en blocs d'environ ``taille`` caractères. La fin
+    d'un bloc est répétée au début du suivant, pour ne pas couper un échange
+    en deux : son dernier segment au moins, et jusqu'à ``recouvrement``
+    caractères."""
     blocs: list[list[Segment]] = []
     courant: list[Segment] = []
     longueur = 0
     for segment in segments:
         if courant and longueur + len(segment.texte) > taille:
             blocs.append(courant)
-            courant, longueur = [courant[-1]], len(courant[-1].texte)
+            reprise = [courant[-1]]
+            for precedent in reversed(courant[1:-1]):
+                if sum(len(x.texte) + 1 for x in reprise) + len(precedent.texte) > recouvrement:
+                    break
+                reprise.insert(0, precedent)
+            courant, longueur = reprise, sum(len(x.texte) + 1 for x in reprise)
         courant.append(segment)
         longueur += len(segment.texte) + 1
     if courant:
@@ -153,8 +200,21 @@ def decouper(segments: list[Segment], taille: int = 12_000) -> list[list[Segment
     return blocs
 
 
-def _proches(a: str, b: str) -> bool:
-    return SequenceMatcher(None, a.casefold(), b.casefold()).ratio() >= 0.85
+def _proches(a: str, b: str, seuil: float = 0.85) -> bool:
+    return SequenceMatcher(None, a.casefold(), b.casefold()).ratio() >= seuil
+
+
+def _meme_element(a: dict[str, str], b: dict[str, str], cle: str, blocs_differents: bool) -> bool:
+    """Deux propositions disent la même chose : textes presque identiques,
+    ou, d'un bloc à l'autre, textes voisins tirés du même passage, lu deux
+    fois. Dans un même bloc, un passage peut porter deux tâches distinctes."""
+    if _proches(a[cle], b[cle]):
+        return True
+    if not blocs_differents:
+        return False
+    ca, cb = a.get("citation", "").casefold(), b.get("citation", "").casefold()
+    meme_passage = bool(ca and cb) and (ca in cb or cb in ca or _proches(ca, cb))
+    return meme_passage and _proches(a[cle], b[cle], 0.5)
 
 
 @dataclass
@@ -165,18 +225,21 @@ class Propositions:
     points_en_suspens: list[dict[str, str]] = field(default_factory=list)
 
 
-def proposer(transcription: Transcription, client: ClientLLM, taille_bloc: int = 12_000) -> Propositions:
+def proposer(
+    transcription: Transcription, client: ClientLLM, taille_bloc: int = TAILLE_BLOC, recouvrement: int = RECOUVREMENT
+) -> Propositions:
     """Interroge le modèle bloc par bloc et réunit ses propositions, sans les
     doublons qui naissent du recouvrement des blocs."""
     propositions = Propositions()
-    for bloc in decouper(transcription.segments, taille_bloc):
+    for bloc in decouper(transcription.segments, taille_bloc, recouvrement):
         reponse = client.proposer("\n".join(s.texte for s in bloc))
         for sujet in reponse.get("sujets", []):
             if not any(_proches(sujet, s) for s in propositions.sujets):
                 propositions.sujets.append(sujet)
         for rubrique, cle in (("decisions", "texte"), ("actions", "quoi"), ("points_en_suspens", "texte")):
             existants = getattr(propositions, rubrique)
+            deja = len(existants)  # ce qui vient des blocs précédents
             for element in reponse.get(rubrique, []):
-                if not any(_proches(element[cle], e[cle]) for e in existants):
+                if not any(_meme_element(element, e, cle, i < deja) for i, e in enumerate(existants)):
                     existants.append(element)
     return propositions

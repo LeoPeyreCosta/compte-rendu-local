@@ -39,9 +39,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, TypeVar
 
-from .compte_rendu import CompteRendu, Rejet
-from .redaction import ClientLLM
+from .compte_rendu import Action, CompteRendu, Element, Rejet
 from .pipeline import rediger
+from .redaction import RECOUVREMENT, TAILLE_BLOC, ClientLLM
 from .scenario import lire_scenario
 from .transcription import Segment, Transcripteur, Transcription
 from .verification import normaliser
@@ -81,7 +81,17 @@ def correspond(description: str, groupes: list[list[str]]) -> bool:
     )
 
 
-T = TypeVar("T")
+def _dans_la_periode(instant: float | None, attendu: dict, marge: float = 10.0) -> bool:
+    """Réunions mises bout à bout : un élément n'est comparé qu'à ce qui est
+    attendu de sa réunion. « Envoyer le planning révisé » peut être une tâche
+    de deux réunions différentes."""
+    if instant is None or "periode" not in attendu:
+        return True
+    debut, fin = attendu["periode"]
+    return debut - marge <= instant <= fin + marge
+
+
+T = TypeVar("T", Element, Action)
 
 
 def apparier(
@@ -93,7 +103,7 @@ def apparier(
     libres = list(produits)
     for attendu in attendus:
         for produit in libres:
-            if correspond(description(produit), attendu["mots_cles"]):
+            if _dans_la_periode(produit.instant, attendu) and correspond(description(produit), attendu["mots_cles"]):
                 paires[attendu["id"]] = produit
                 libres.remove(produit)
                 break
@@ -129,6 +139,8 @@ class RapportReunion:
     actions: tuple[int, ...] = (0, 0)
     #: Pour les actions trouvées : justes, non précisés, faux.
     responsables: tuple[int, ...] = (0, 0, 0)
+    #: Parmi eux, ceux que le compte rendu marque « à vérifier » : justes, faux.
+    a_verifier: tuple[int, ...] = (0, 0)
     #: Idem, pour les actions trouvées dont l'échéance est annotée.
     echeances: tuple[int, ...] = (0, 0, 0)
     points: tuple[int, ...] = (0, 0)
@@ -166,7 +178,7 @@ class RapportCorpus:
         entete = "| Réunion | " + ("Erreurs de mots | " if avec_audio else "")
         entete += (
             "Décisions | Fausses décisions | Actions | Responsable (juste / non précisé / faux) "
-            "| Échéance (juste / non précisée / fausse) | Points en suspens | Écartés |"
+            "| Échéance (juste / non précisée / fausse) | Points en suspens | En plus | Écartés |"
         )
         lignes = [entete, "|---" * (entete.count("|") - 1) + "|"]
         for r in self.reunions:
@@ -176,7 +188,7 @@ class RapportCorpus:
             ligne += (
                 f"{_fraction(r.decisions)} | {len(r.fausses_decisions)} | {_fraction(r.actions)} "
                 f"| {_fraction(r.responsables)} | {_fraction(r.echeances)} | {_fraction(r.points)} "
-                f"| {len(r.rejets)} |"
+                f"| {len(r.non_attendus)} | {len(r.rejets)} |"
             )
             lignes.append(ligne)
         ligne = "| **Total** | "
@@ -190,9 +202,12 @@ class RapportCorpus:
             _fraction(self.total("responsables")),
             _fraction(self.total("echeances")),
             _fraction(self.total("points")),
+            str(sum(len(r.non_attendus) for r in self.reunions)),
             str(sum(len(r.rejets) for r in self.reunions)),
         ]) + " |"
         lignes.append(ligne)
+        justes, faux = self.total("a_verifier")
+        lignes += ["", f"Responsables marqués « à vérifier » : {justes + faux}, dont {faux} faux."]
         audio = sum(r.duree_audio for r in self.reunions)
         lignes += [
             "",
@@ -211,7 +226,8 @@ def evaluer_compte_rendu(nom: str, compte_rendu: CompteRendu, attendu: dict) -> 
     rapport.decisions = (len(decisions), len(attendu["decisions"]))
     for decision in decisions_en_trop:
         ecartee = next(
-            (n for n in attendu.get("idees_ecartees", []) if correspond(decision.texte, n["mots_cles"])), None
+            (n for n in attendu.get("idees_ecartees", [])
+             if _dans_la_periode(decision.instant, n) and correspond(decision.texte, n["mots_cles"])), None
         )
         if ecartee is None:
             rapport.non_attendus.append(f"Décision : {decision.texte}")
@@ -222,15 +238,18 @@ def evaluer_compte_rendu(nom: str, compte_rendu: CompteRendu, attendu: dict) -> 
 
     actions, actions_en_trop = apparier(attendu["actions"], compte_rendu.actions, lambda a: a.quoi)
     rapport.actions = (len(actions), len(attendu["actions"]))
-    responsables, echeances = [0, 0, 0], [0, 0, 0]
+    responsables, echeances, a_verifier = [0, 0, 0], [0, 0, 0], [0, 0]
     for a in attendu["actions"]:
         produit = actions.get(a["id"])
         if produit is None:
             continue
         verdict = _juger(produit.qui, bool(set(a["qui"]) & set(normaliser(produit.qui))))
         responsables[verdict] += 1
+        if produit.qui_a_verifier:
+            a_verifier[verdict == 2] += 1
         if verdict:
-            rapport.erreurs_actions.append(f"{a['id']} : responsable « {produit.qui} », attendu {a['qui']}")
+            marque = " (à vérifier)" if produit.qui_a_verifier else ""
+            rapport.erreurs_actions.append(f"{a['id']} : responsable « {produit.qui} »{marque}, attendu {a['qui']}")
         if a.get("echeance"):
             verdict = _juger(produit.echeance, correspond(produit.echeance, a["echeance"]))
             echeances[verdict] += 1
@@ -240,6 +259,7 @@ def evaluer_compte_rendu(nom: str, compte_rendu: CompteRendu, attendu: dict) -> 
                 )
     rapport.responsables = tuple(responsables)
     rapport.echeances = tuple(echeances)
+    rapport.a_verifier = tuple(a_verifier)
     rapport.non_attendus += [f"Action : {action.quoi}" for action in actions_en_trop]
 
     points, points_en_trop = apparier(
@@ -269,12 +289,14 @@ def mettre_bout_a_bout(
     attendu: dict[str, list] = {"decisions": [], "idees_ecartees": [], "actions": [], "points_en_suspens": []}
     decalage, duree_calcul = 0.0, 0.0
     for nom, _, transcription, attendu_reunion, _ in reunions:
+        debut = decalage
         for s in transcription.segments:
             segments.append(Segment(s.debut + decalage, s.fin + decalage, s.texte) if s.debut >= 0 else s)
         decalage += transcription.duree_audio
         duree_calcul += transcription.duree_calcul
+        fin = decalage
         for rubrique, elements in attendu_reunion.items():
-            attendu[rubrique] += [{**e, "id": f"{nom}/{e['id']}"} for e in elements]
+            attendu[rubrique] += [{**e, "id": f"{nom}/{e['id']}", "periode": [debut, fin]} for e in elements]
     longue = Transcription(segments, duree_audio=decalage, duree_calcul=duree_calcul)
     nom = f"{len(reunions)} réunions bout à bout"
     return nom, "Réunions bout à bout", longue, attendu, "\n".join(r[4] for r in reunions)
@@ -286,7 +308,8 @@ def evaluer_corpus(
     source: str = "propre",
     transcripteur: Transcripteur | None = None,
     bout_a_bout: bool = False,
-    taille_bloc: int = 12_000,
+    taille_bloc: int = TAILLE_BLOC,
+    recouvrement: int = RECOUVREMENT,
 ) -> RapportCorpus:
     """Évalue chaque réunion du ou des dossiers. Avec ``source="reference"``,
     le compte rendu est rédigé à partir du texte exact du scénario : on mesure
@@ -321,7 +344,7 @@ def evaluer_corpus(
 
     for nom, titre, transcription, attendu, reference in travaux:
         depart = time.perf_counter()
-        compte_rendu = rediger(transcription, client, titre, taille_bloc)
+        compte_rendu = rediger(transcription, client, titre, taille_bloc, recouvrement)
         reunion = evaluer_compte_rendu(nom, compte_rendu, attendu)
         reunion.duree_redaction = time.perf_counter() - depart
         reunion.duree_audio = transcription.duree_audio

@@ -1,6 +1,7 @@
 from conftest import reponse
 
 from greffier.pipeline import rediger
+from greffier.transcription import Segment, Transcription
 from greffier.verification import Index, localiser, localiser_citation, normaliser
 
 
@@ -27,6 +28,12 @@ def test_citation_assemblant_deux_phrases(transcription):
     citation = "Bonjour à tous, on commence par le plan. D'accord, c'est décidé, l'accueil de jour ferme à 21 heures."
     assert localiser(citation, index) is None  # pas d'un seul tenant
     assert localiser_citation(citation, index) is not None  # mais chaque phrase a été dite
+
+
+def test_precision_du_modele_entre_crochets(transcription):
+    index = Index.construire(transcription)
+    assert localiser_citation("Karim, tu peux vérifier le chauffage [de la salle du rez-de-chaussée] ?", index) is not None
+    assert localiser_citation("[Karim vérifie le chauffage avant le 10 décembre]", index) is None
 
 
 def test_proposition_sans_citation_valable_ecartee(transcription, client_factice):
@@ -61,7 +68,7 @@ def test_doublons_entre_blocs_fusionnes(transcription, client_factice):
         sujets=["Plan grand froid"],
         decisions=[{"texte": "Accueil de jour jusqu'à 21 heures", "citation": "l'accueil de jour ferme à 21 heures"}],
     ))
-    compte_rendu = rediger(transcription, client, taille_bloc=120)
+    compte_rendu = rediger(transcription, client, taille_bloc=120, recouvrement=0)
     assert len(client.blocs) > 1
     assert compte_rendu.sujets == ["Plan grand froid"]
     assert len(compte_rendu.decisions) == 1
@@ -74,3 +81,18 @@ def test_formule_de_celui_qui_parle_n_est_pas_un_responsable(transcription, clie
         {"quoi": "Vérifier la chaudière", "qui": "Moi-même", "echeance": "", "citation": citation},
     ]))
     assert [a.qui for a in rediger(transcription, client).actions] == ["", ""]
+
+
+def test_responsable_nomme_loin_du_passage_a_verifier(client_factice):
+    """Nadia parle au début ; la tâche est prise bien plus tard, par on ne sait qui."""
+    repliques = ["Nadia, tu nous rappelles le budget ?", *[f"Remarque sans rapport numéro {i}." for i in range(8)],
+                 "De mon côté, je préviens les parents par un mot dans les cahiers.", "Merci, Karim."]
+    transcription = Transcription([Segment(10.0 * i, 10.0 * i + 5, t) for i, t in enumerate(repliques)])
+    citation = "je préviens les parents par un mot dans les cahiers"
+    compte_rendu = rediger(transcription, client_factice(reponse(actions=[
+        {"quoi": "Prévenir les parents", "qui": "Nadia", "echeance": "", "citation": citation},
+        {"quoi": "Écrire dans les cahiers", "qui": "Karim", "echeance": "", "citation": citation},
+    ])))
+    assert [(a.qui, a.qui_a_verifier) for a in compte_rendu.actions] == [("Nadia", True), ("Karim", False)]
+    assert "| Prévenir les parents | Nadia (à vérifier) |" in compte_rendu.en_markdown()
+    assert len(compte_rendu.corrections) == 1 and "« Nadia »" in compte_rendu.corrections[0]

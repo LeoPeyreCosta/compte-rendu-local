@@ -15,7 +15,7 @@ from pathlib import Path
 
 from .evaluation import SOURCES, evaluer_corpus
 from .pipeline import rediger
-from .redaction import ClientOllama
+from .redaction import MODELE, RECOUVREMENT, TAILLE_BLOC, ClientOllama
 from .transcription import TranscripteurWhisper, Transcription, lire_transcription
 
 
@@ -55,7 +55,8 @@ def _transcrire(args: argparse.Namespace) -> tuple[Path, Transcription]:
 
 
 def _rediger(args: argparse.Namespace, source: Path, transcription: Transcription) -> None:
-    compte_rendu = rediger(transcription, _client(args), titre=args.titre or "", taille_bloc=args.taille_bloc)
+    compte_rendu = rediger(transcription, _client(args), titre=args.titre or "",
+                          taille_bloc=args.taille_bloc, recouvrement=args.recouvrement)
     sortie = Path(args.sortie) if args.sortie else _base(source).with_suffix(".compte-rendu.md")
     sortie.write_text(compte_rendu.en_markdown(), encoding="utf-8")
     print(
@@ -88,7 +89,7 @@ def _commande_evaluer(args: argparse.Namespace) -> None:
     client = _client(args)
     transcripteur = None if args.source == "reference" else _transcripteur(args)
     rapport = evaluer_corpus(
-        args.dossier, client, args.source, transcripteur, args.bout_a_bout, args.taille_bloc
+        args.dossier, client, args.source, transcripteur, args.bout_a_bout, args.taille_bloc, args.recouvrement
     )
     print(rapport.en_markdown())
     if args.details:
@@ -116,10 +117,12 @@ def main(argv: list[str] | None = None) -> None:
         description="Compte rendu de réunion 100 % local : faster-whisper puis un modèle de langue via Ollama.",
     )
     llm = argparse.ArgumentParser(add_help=False)
-    llm.add_argument("--modele", default="mistral", help="modèle Ollama (défaut : mistral)")
+    llm.add_argument("--modele", default=MODELE, help=f"modèle Ollama (défaut : {MODELE})")
     llm.add_argument("--url", default="http://127.0.0.1:11434", help="adresse du serveur Ollama")
-    llm.add_argument("--taille-bloc", type=int, default=12_000,
-                     help="caractères de transcription envoyés au modèle à la fois")
+    llm.add_argument("--taille-bloc", type=int, default=TAILLE_BLOC,
+                     help=f"caractères de transcription envoyés au modèle à la fois (défaut : {TAILLE_BLOC})")
+    llm.add_argument("--recouvrement", type=int, default=RECOUVREMENT,
+                     help=f"caractères répétés d'un bloc au suivant (défaut : {RECOUVREMENT})")
     audio = argparse.ArgumentParser(add_help=False)
     audio.add_argument("--modele-whisper", default="large-v3-turbo", help="modèle de transcription")
     audio.add_argument("--appareil", default="auto", choices=("auto", "cuda", "cpu"))

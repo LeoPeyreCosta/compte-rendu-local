@@ -116,10 +116,39 @@ def test_reunions_bout_a_bout(client_factice):
          "citation": "Donc c'est décidé : pendant toute la durée du plan grand froid, l'accueil de jour reste ouvert jusqu'à 21 heures."},
     ]))
     rapport = evaluer_corpus(
-        [CORPUS / "developpement", CORPUS / "controle"], client, source="reference", bout_a_bout=True
+        [CORPUS / "developpement", CORPUS / "controle"], client, source="reference", bout_a_bout=True,
+        taille_bloc=12_000,
     )
     assert [r.nom for r in rapport.reunions] == ["5 réunions bout à bout"]
     longue = rapport.reunions[0]
     assert longue.decisions == (1, 15)
     assert "1_ccas_grand_froid/D2 : Deux maraudes par soir, à 19 heures et à 23 heures" in longue.manques
     assert len(client.blocs) >= 2  # la longue réunion est découpée en plusieurs blocs
+
+
+def test_meme_tache_dans_deux_reunions():
+    """Bout à bout, chaque tâche est comparée à ce que sa propre réunion attendait."""
+    tache = {"description": "", "mots_cles": [["planning"]], "echeance": None}
+    attendu = {"decisions": [], "points_en_suspens": [], "actions": [
+        {**tache, "id": "r1/A1", "qui": ["sabrina"], "periode": [0, 200]},
+        {**tache, "id": "r2/A1", "qui": ["nicolas"], "periode": [200, 400]},
+    ]}
+    compte_rendu = CompteRendu(actions=[
+        Action("Envoyer le planning révisé", "Nicolas", "", "", 300.0),
+        Action("Envoyer le planning", "Sabrina", "", "", 100.0),
+    ])
+    assert evaluer_compte_rendu("test", compte_rendu, attendu).responsables == (2, 0, 0)
+
+
+def test_responsables_a_verifier_comptes():
+    attendu = {"decisions": [], "points_en_suspens": [], "actions": [
+        {"id": "A1", "description": "", "mots_cles": [["chauffage"]], "qui": ["karim"], "echeance": None},
+        {"id": "A2", "description": "", "mots_cles": [["planning"]], "qui": ["paul"], "echeance": None},
+    ]}
+    compte_rendu = CompteRendu(actions=[
+        Action("Vérifier le chauffage", "Karim", "", "", None, True),
+        Action("Préparer le planning", "Nadia", "", "", None, True),
+    ])
+    rapport = evaluer_compte_rendu("test", compte_rendu, attendu)
+    assert rapport.a_verifier == (1, 1)
+    assert rapport.erreurs_actions == ["A2 : responsable « Nadia » (à vérifier), attendu ['paul']"]

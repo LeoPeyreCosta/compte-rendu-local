@@ -14,6 +14,10 @@ retient donc que :
   est signalée. Un pronom (« Je ») n'est pas un responsable : sans
   identification des locuteurs, on ne sait pas qui parle.
 
+Un responsable nommé ailleurs dans la réunion, mais pas autour du passage
+cité, est gardé et marqué « à vérifier » : c'est là que le modèle se trompe
+le plus souvent de personne.
+
 Une citation retrouvée prouve que le passage existe, pas qu'il dit ce que le
 modèle en conclut : une décision mal interprétée passe la vérification.
 C'est pourquoi le compte rendu affiche la citation à côté de chaque élément.
@@ -39,6 +43,8 @@ NON_RESPONSABLES = frozenset(
     "je j moi tu toi il elle on nous vous ils elles lui eux me m te t se s "
     # « De mon côté », « moi-même » : celui qui parle, dont on ignore le nom.
     "mon ma mes cote meme memes "
+    # « Celui qui parle » : même chose, dit autrement.
+    "celui celle qui parle "
     "non specifie specifiee precise precisee identifie identifiee inconnu inconnue "
     "aucun aucune personne na nc".split()
 )
@@ -48,12 +54,16 @@ NON_ECHEANCES = frozenset(
 )
 
 
-def _vide(texte: str, mots_sans_valeur: frozenset[str]) -> bool:
-    return all(m in mots_sans_valeur or m in MOTS_VIDES for m in normaliser(texte))
+#: Répliques, de part et d'autre de la citation, où le nom du responsable est attendu.
+VOISINAGE = 3
 #: Ressemblance minimale (0 à 1) entre la citation et un passage de la transcription.
 SEUIL_CITATION = 0.8
 #: En dessous, une citation (« c'est décidé ») se retrouverait n'importe où.
 MOTS_MIN_CITATION = 4
+
+
+def _vide(texte: str, mots_sans_valeur: frozenset[str]) -> bool:
+    return all(m in mots_sans_valeur or m in MOTS_VIDES for m in normaliser(texte))
 
 
 def normaliser(texte: str) -> list[str]:
@@ -67,25 +77,38 @@ def normaliser(texte: str) -> list[str]:
 
 @dataclass
 class Index:
-    """Les mots de la transcription, avec l'instant du segment de chacun."""
+    """Les mots de la transcription, avec le segment de chacun et son instant."""
 
     mots: list[str]
     instants: list[float]
+    segments: list[int]
     frequences: Counter[str]
 
     @classmethod
     def construire(cls, transcription: Transcription) -> Index:
         mots: list[str] = []
         instants: list[float] = []
-        for segment in transcription.segments:
+        segments: list[int] = []
+        for numero, segment in enumerate(transcription.segments):
             for mot in normaliser(segment.texte):
                 mots.append(mot)
                 instants.append(segment.debut)
-        return cls(mots, instants, Counter(mots))
+                segments.append(numero)
+        return cls(mots, instants, segments, Counter(mots))
 
     def contient(self, texte: str) -> bool:
         """Vrai si chaque mot significatif du texte figure dans la transcription."""
         return all(self.frequences[m] for m in normaliser(texte) if m not in MOTS_VIDES)
+
+    def nomme_pres_de(self, nom: str, position: int, longueur: int) -> bool:
+        """Vrai si un mot du nom est prononcé autour du passage de
+        ``longueur`` mots qui commence à ``position``."""
+        if position >= len(self.mots):
+            return False
+        debut = self.segments[position] - VOISINAGE
+        fin = self.segments[min(position + longueur, len(self.mots) - 1)] + VOISINAGE
+        cherches = {m for m in normaliser(nom) if m not in MOTS_VIDES}
+        return any(mot in cherches and debut <= numero <= fin for mot, numero in zip(self.mots, self.segments))
 
 
 def localiser(citation: str, index: Index) -> int | None:
@@ -123,7 +146,9 @@ def localiser_citation(citation: str, index: Index) -> int | None:
     souvent deux phrases proches (« Je suis d'accord. La mise en production
     est reportée… ») en sautant ce qui les sépare. Chaque phrase assez longue
     pour être vérifiée doit se retrouver ; la position est celle de la plus
-    longue."""
+    longue. Ce que le modèle met entre crochets (« On retient cette solution
+    [le compte local] ») est une précision de sa part, pas une citation."""
+    citation = re.sub(r"\[[^\]]*\]", " ", citation)
     phrases = [p for p in re.split(r"[.!?;…]+", citation) if len(normaliser(p)) >= MOTS_MIN_CITATION]
     if len(phrases) <= 1:
         return localiser(citation, index)
@@ -180,5 +205,10 @@ def verifier(propositions: Propositions, transcription: Transcription) -> Compte
                 f"Échéance « {echeance} » retirée de l'action « {p['quoi']} » : absente de la transcription."
             )
             echeance = ""
-        compte_rendu.actions.append(Action(p["quoi"], qui, echeance, p["citation"], instant(position)))
+        loin = bool(qui) and not index.nomme_pres_de(qui, position, len(normaliser(p["citation"])))
+        if loin:
+            compte_rendu.corrections.append(
+                f"Responsable « {qui} » de l'action « {p['quoi']} » à vérifier : pas nommé autour du passage cité."
+            )
+        compte_rendu.actions.append(Action(p["quoi"], qui, echeance, p["citation"], instant(position), loin))
     return compte_rendu
