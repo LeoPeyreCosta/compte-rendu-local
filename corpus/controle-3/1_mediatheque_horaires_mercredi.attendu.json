@@ -1,0 +1,21 @@
+{
+  "decisions": [
+    {"id": "D1", "description": "Fermeture à 18 heures le mercredi, à partir du 5 novembre", "mots_cles": [["18"], ["mercredi", "fermeture", "horaire"]]},
+    {"id": "D2", "description": "Heure du conte le premier mercredi de chaque mois, à 15 heures", "mots_cles": [["conte"]]},
+    {"id": "D3", "description": "Achat des 60 albums de la sélection jeunesse", "mots_cles": [["album"], ["60"]]}
+  ],
+  "idees_ecartees": [
+    {"id": "N1", "description": "Ouvrir le dimanche après-midi : proposé puis écarté", "mots_cles": [["dimanche"]]}
+  ],
+  "actions": [
+    {"id": "A1", "description": "Mettre à jour le planning des agents et l'affichage sur la porte", "mots_cles": [["planning", "affichage", "agent"]], "qui": ["marc"], "echeance": [["vendredi"]]},
+    {"id": "A2", "description": "Changer les horaires sur le site internet", "mots_cles": [["site"]], "qui": ["ines"], "echeance": null},
+    {"id": "A3", "description": "Écrire aux bénévoles pour qu'elles confirment leurs disponibilités", "mots_cles": [["benevole", "disponibilit", "confirm"]], "qui": ["ines"], "echeance": [["semaine"]]},
+    {"id": "A4", "description": "Faire l'affiche de l'heure du conte", "mots_cles": [["affiche"]], "qui": ["gaspard"], "echeance": [["20"]]},
+    {"id": "A5", "description": "Passer la commande des albums chez le libraire", "mots_cles": [["command", "libraire"]], "qui": ["gaspard"], "echeance": [["demain"]]}
+  ],
+  "points_en_suspens": [
+    {"id": "P1", "description": "Subvention exceptionnelle de la mairie pour les bandes dessinées : pas de réponse", "mots_cles": [["subvention"]]},
+    {"id": "P2", "description": "Fuite du toit de la réserve : expert pas passé, ni date ni chiffrage des travaux", "mots_cles": [["toit", "fuite", "reserve", "expert"]]}
+  ]
+}

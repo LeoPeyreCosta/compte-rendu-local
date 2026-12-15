@@ -1,0 +1,34 @@
+titre: Office HLM — réunion de la résidence des Glycines
+voix: DELPHINE=Julie, KARIM=Paul, OPHELIE=Hortense-vive, THIERRY=Paul-grave
+---
+DELPHINE: Bonjour à tous. Il fait gris, mais on a trois points pour la résidence des Glycines : l'ascenseur du bâtiment B, les caves du bâtiment A, et les charges de chauffage. Thierry, on commence par toi.
+THIERRY: L'ascenseur est en panne depuis 9 jours. Le technicien est venu lundi : il faut changer une carte électronique, et la pièce n'arrivera pas avant jeudi prochain. Ça concerne 11 locataires de plus de 70 ans, au-dessus du 3e étage.
+THIERRY: Le technicien m'a dit que c'est la troisième panne en un an, mais que ce n'est jamais la même cause, donc ce n'est pas une série.
+OPHELIE: Plusieurs m'ont déjà appelée, dont madame Rivière, au 5e. Elle ne peut plus descendre chercher ses médicaments.
+DELPHINE: Alors on met en place un portage des courses et des médicaments pour ces locataires, jusqu'à la réparation.
+KARIM: Et si on proposait un relogement temporaire au rez-de-chaussée à ceux qui le souhaitent ?
+DELPHINE: Non. On n'a que 2 logements vacants, déjà attribués, et un déménagement est plus pénible qu'une panne de 2 semaines. On oublie cette idée.
+DELPHINE: Ophélie, tu peux recenser les locataires concernés et prévenir l'association Voisins solidaires, qui fera le portage ?
+OPHELIE: Oui, je m'en occupe d'ici jeudi.
+THIERRY: Moi, je rappelle l'ascensoriste pour essayer d'avancer la livraison de la pièce.
+DELPHINE: Très bien. Autre chose sur l'ascenseur : le devis pour un remplacement complet est arrivé, 48000 euros.
+KARIM: C'est énorme. Qui paie ?
+DELPHINE: Je ne sais pas, ça dépend du conseil d'administration de décembre et d'une éventuelle subvention de la région. Pour l'instant, le financement n'est pas réglé.
+KARIM: Deuxième point, les caves du bâtiment A. Elles sont pleines d'encombrants, et les pompiers ont signalé un risque : 23 caves sont bloquées.
+DELPHINE: Je propose qu'on organise une collecte d'encombrants le samedi 21 novembre, avec la déchetterie mobile de la communauté de communes.
+THIERRY: Ça me va.
+DELPHINE: Alors c'est décidé, collecte le 21 novembre.
+KARIM: Et si on condamnait les caves pendant un mois, le temps que les gens les vident ?
+DELPHINE: Non, on aurait des plaintes de tous les côtés, et ce serait à nous de gérer les affaires des locataires. On ne condamne rien.
+DELPHINE: Karim, tu rédiges le courrier d'information pour les boîtes aux lettres ?
+KARIM: Oui, il sera distribué avant le 13 novembre.
+THIERRY: Pour info, la gardienne a déjà distribué les relevés de compteurs la semaine dernière, c'est fait.
+OPHELIE: Troisième point, les charges. Le chauffage coûte plus cher cette année, et si on ne bouge pas les provisions, les locataires auront une grosse régularisation en juin.
+DELPHINE: Alors les provisions de chauffage passent de 38 à 41 euros par mois à partir de janvier.
+OPHELIE: Ça me semble raisonnable. Sur les 64 logements, il y en a 52 raccordés au chauffage collectif, et ce sont eux que ça concerne.
+DELPHINE: Reste à l'expliquer aux habitants. On fait une réunion avec les locataires le jeudi 3 décembre, à 18 heures, dans la salle commune.
+KARIM: Ça me va.
+DELPHINE: Bon, on part là-dessus. Je m'occupe de réserver la salle.
+KARIM: J'ai croisé le président de l'amicale des locataires hier, il était plutôt content de la tournure des choses.
+THIERRY: La gardienne revient lundi, au fait, elle sera ravie de savoir qu'on organise tout ça.
+DELPHINE: Merci à tous, bonne journée.

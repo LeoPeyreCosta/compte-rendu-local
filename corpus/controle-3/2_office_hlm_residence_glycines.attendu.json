@@ -1,0 +1,21 @@
+{
+  "decisions": [
+    {"id": "D1", "description": "Portage des courses et des médicaments pour les locataires âgés jusqu'à la réparation de l'ascenseur", "mots_cles": [["portage", "courses", "medicament"]]},
+    {"id": "D2", "description": "Collecte d'encombrants le samedi 21 novembre avec la déchetterie mobile", "mots_cles": [["encombrant", "collecte"]]},
+    {"id": "D3", "description": "Provisions de chauffage de 38 à 41 euros par mois à partir de janvier", "mots_cles": [["provision", "charge"], ["41"]]},
+    {"id": "D4", "description": "Réunion avec les locataires le jeudi 3 décembre à 18 heures dans la salle commune", "mots_cles": [["reunion", "rencontre"], ["decembre"]]}
+  ],
+  "idees_ecartees": [
+    {"id": "N1", "description": "Relogement temporaire au rez-de-chaussée : proposé puis écarté", "mots_cles": [["reloge", "rez"]]},
+    {"id": "N2", "description": "Condamner les caves pendant un mois : proposé puis écarté", "mots_cles": [["condamn", "fermer", "fermeture"]]}
+  ],
+  "actions": [
+    {"id": "A1", "description": "Recenser les locataires concernés et prévenir l'association Voisins solidaires", "mots_cles": [["recens", "association", "voisins"]], "qui": ["ophelie"], "echeance": [["jeudi"]]},
+    {"id": "A2", "description": "Rappeler l'ascensoriste pour avancer la livraison de la pièce", "mots_cles": [["ascensoriste", "piece", "relanc"]], "qui": ["thierry"], "echeance": null},
+    {"id": "A3", "description": "Rédiger le courrier d'information pour les boîtes aux lettres", "mots_cles": [["courrier", "lettre", "information"]], "qui": ["karim"], "echeance": [["13"]]},
+    {"id": "A4", "description": "Réserver la salle commune", "mots_cles": [["salle", "reserv"]], "qui": ["delphine"], "echeance": null}
+  ],
+  "points_en_suspens": [
+    {"id": "P1", "description": "Financement du remplacement complet de l'ascenseur (devis de 48000 euros) non réglé", "mots_cles": [["financ", "devis", "remplacement"]]}
+  ]
+}

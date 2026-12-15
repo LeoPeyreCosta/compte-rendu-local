@@ -1,0 +1,47 @@
+{
+  "decisions": [
+    {"id": "D1", "description": "Livrer le chantier des Ormes en deux fois : 28 fenêtres le 19 novembre, 17 le 3 décembre", "mots_cles": [["ormes"], ["deux", "scind", "partiel", "tranche"]]},
+    {"id": "D2", "description": "Deux samedis travaillés (14 et 21 novembre) en heures supplémentaires, sur la base du volontariat", "mots_cles": [["samedi", "supplementaire"]]},
+    {"id": "D3", "description": "Retenir la plaqueuse de chants Fabrimat à 68000 euros", "mots_cles": [["fabrimat"]]},
+    {"id": "D4", "description": "Recruter un poseur en CDI", "mots_cles": [["poseur", "recrut", "embauch", "cdi"]]},
+    {"id": "D5", "description": "Remplacer les deux portes du cabinet Lemaire aux frais de l'entreprise, en décembre", "mots_cles": [["porte"], ["remplac", "gratuit", "charge", "frais"]]},
+    {"id": "D6", "description": "Hausse des tarifs de 3 pour cent au 1er janvier", "mots_cles": [["tarif", "hausse"], ["3"]]},
+    {"id": "D7", "description": "Garder la scierie du Haut-Pays comme fournisseur de bois", "mots_cles": [["scierie", "fournisseur"]]},
+    {"id": "D8", "description": "Former 6 salariés au secourisme (SST) en janvier", "mots_cles": [["secour", "sst"]]},
+    {"id": "D9", "description": "Journée portes ouvertes à l'atelier le samedi 6 mars", "mots_cles": [["ouverte"]]},
+    {"id": "D10", "description": "Fermeture de l'atelier du 24 décembre au 3 janvier inclus", "mots_cles": [["fermeture", "fermer", "ferme"], ["decembre", "janvier"]]},
+    {"id": "D11", "description": "Point de production de 15 minutes tous les lundis à 8 h 30, avec les quatre participants", "mots_cles": [["point", "reunion"], ["lundi"]]},
+    {"id": "D12", "description": "Installer la plaqueuse pendant la fermeture de fin d'année", "mots_cles": [["install"], ["plaqueuse", "machine", "fabrimat"]]},
+    {"id": "D13", "description": "Validité des devis ramenée de 90 à 60 jours", "mots_cles": [["devis", "validite"], ["60"]]}
+  ],
+  "idees_ecartees": [
+    {"id": "N1", "description": "Acheter une plaqueuse d'occasion : proposé puis écarté", "mots_cles": [["occasion"]]},
+    {"id": "N2", "description": "Recourir à l'intérim pour la pose : proposé puis écarté", "mots_cles": [["interim"]]},
+    {"id": "N3", "description": "Proposer un rabais de 20 pour cent au cabinet Lemaire au lieu de remplacer les portes : proposé puis écarté", "mots_cles": [["rabais", "reduction", "remise"]]},
+    {"id": "N4", "description": "Prendre un stand au salon de l'habitat de Valmont : proposé puis écarté", "mots_cles": [["salon", "stand"]]}
+  ],
+  "actions": [
+    {"id": "A1", "description": "Prévenir le conducteur de travaux du retard et de la livraison en deux fois pour les Ormes", "mots_cles": [["conducteur", "ormes", "retard"]], "qui": ["armelle"], "echeance": [["demain"]]},
+    {"id": "A2", "description": "Faire le tour des ateliers pour trouver des volontaires pour les samedis", "mots_cles": [["volontaire", "atelier"]], "qui": ["bastien"], "echeance": [["semaine"]]},
+    {"id": "A3", "description": "Négocier le prix et le délai de livraison avec Fabrimat", "mots_cles": [["negoci", "prix", "delai"]], "qui": ["emile"], "echeance": [["10"]]},
+    {"id": "A4", "description": "Rédiger et mettre en ligne l'annonce pour le poseur", "mots_cles": [["annonce"]], "qui": ["armelle"], "echeance": [["semaine"]]},
+    {"id": "A5", "description": "Écrire en recommandé au cabinet Lemaire pour confirmer le remplacement des portes", "mots_cles": [["lemaire", "recommande", "remplacement"]], "qui": ["corinne"], "echeance": [["mercredi"]]},
+    {"id": "A6", "description": "Préparer la nouvelle grille tarifaire et le courrier de hausse aux clients", "mots_cles": [["tarif", "grille", "hausse"]], "qui": ["corinne"], "echeance": [["novembre"]]},
+    {"id": "A7", "description": "Donner à la directrice les noms des 6 salariés à former au secourisme", "mots_cles": [["noms", "salarie", "designer"]], "qui": ["bastien"], "echeance": [["13"]]},
+    {"id": "A8", "description": "Préparer la liste des invités de la journée portes ouvertes", "mots_cles": [["invit"]], "qui": ["corinne"], "echeance": null},
+    {"id": "A9", "description": "Demander deux devis à des traiteurs pour la journée portes ouvertes", "mots_cles": [["traiteur"]], "qui": ["emile"], "echeance": [["janvier"]]},
+    {"id": "A10", "description": "Faire passer les entretiens techniques aux candidats poseurs", "mots_cles": [["entretien"]], "qui": ["bastien"], "echeance": null},
+    {"id": "A11", "description": "Voir le commercial de la scierie pour qu'il bloque son prix jusqu'en juin", "mots_cles": [["bloqu", "blocage", "figer", "geler", "gel"]], "qui": ["armelle"], "echeance": [["decembre"]]},
+    {"id": "A12", "description": "Mesurer l'humidité du chêne en stock pour trouver l'origine du défaut des portes", "mots_cles": [["humidite", "mesur", "releve"]], "qui": ["emile"], "echeance": [["semaine"]]},
+    {"id": "A13", "description": "Faire passer l'électricien pour vérifier l'alimentation de la plaqueuse", "mots_cles": [["electri"]], "qui": ["bastien"], "echeance": [["20"]]},
+    {"id": "A14", "description": "Prévenir les clients de la fermeture par courriel", "mots_cles": [["fermeture", "courriel", "mail"]], "qui": ["corinne"], "echeance": [["decembre"]]}
+  ],
+  "points_en_suspens": [
+    {"id": "P1", "description": "Date de livraison du vitrage de la seconde tranche des Ormes non confirmée par le verrier", "mots_cles": [["verrier", "vitrage"], ["seconde", "deuxieme", "engag", "confirm", "date"]]},
+    {"id": "P2", "description": "Financement de la plaqueuse (crédit-bail ou emprunt) en attente de l'offre de la banque", "mots_cles": [["financ", "credit", "emprunt", "banque"]]},
+    {"id": "P3", "description": "Sort des 12 mètres cubes de hêtre : revendre ou garder", "mots_cles": [["hetre"]]},
+    {"id": "P4", "description": "Budget de la journée portes ouvertes non chiffré", "mots_cles": [["budget"]]},
+    {"id": "P5", "description": "Salaire à proposer au poseur non fixé", "mots_cles": [["salaire", "remuneration"]]},
+    {"id": "P6", "description": "Primes de fin d'année : dépend des résultats, non annoncées", "mots_cles": [["prime"]]}
+  ]
+}
