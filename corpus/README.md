@@ -29,8 +29,8 @@ corrigé ce qu'on y a vu échouer. Ceux de `controle/` donnent une meilleure
 idée du comportement sur une réunion nouvelle. Les deux restent très petits.
 
 Le troisième contrôle (une médiathèque, un office HLM, la réunion de
-direction d'une menuiserie) a été rédigé sans connaître le code ni ses
-erreurs, et versé une fois le code figé, avant toute mesure. Sa troisième
+direction d'une menuiserie) a été rédigé par un agent d'IA qui ne connaissait
+ni le code ni ses erreurs, et versé une fois le code figé, avant toute mesure. Sa troisième
 réunion compte 2 900 mots, 13 décisions et 14 actions : les réunions longues
 n'étaient jusque-là éprouvées qu'en mettant des réunions courtes bout à bout.
 
