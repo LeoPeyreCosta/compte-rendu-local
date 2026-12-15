@@ -96,3 +96,14 @@ def test_responsable_nomme_loin_du_passage_a_verifier(client_factice):
     assert [(a.qui, a.qui_a_verifier) for a in compte_rendu.actions] == [("Nadia", True), ("Karim", False)]
     assert "| Prévenir les parents | Nadia (à vérifier) |" in compte_rendu.en_markdown()
     assert len(compte_rendu.corrections) == 1 and "« Nadia »" in compte_rendu.corrections[0]
+
+
+def test_sujet_annonce_n_est_pas_un_point_en_suspens(transcription, client_factice):
+    citation = "tu peux vérifier le chauffage avant le 10 décembre"
+    client = client_factice(reponse(points_en_suspens=[
+        {"texte": "Chauffage (non abordé en détail)", "citation": citation},
+        {"texte": "Budget du chauffage non abordé, reporté en janvier", "citation": citation},
+    ]))
+    compte_rendu = rediger(transcription, client)
+    assert [p.texte for p in compte_rendu.points_en_suspens] == ["Budget du chauffage non abordé, reporté en janvier"]
+    assert [r.motif for r in compte_rendu.rejets] == ["sujet annoncé, sans rien de plus"]

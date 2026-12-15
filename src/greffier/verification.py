@@ -54,6 +54,10 @@ NON_ECHEANCES = frozenset(
 )
 
 
+#: « Journée portes ouvertes (non abordée en détail) » : remarque du modèle sur
+#: un sujet annoncé dans l'ordre du jour et traité plus loin, dans un autre bloc.
+NON_ABORDE = re.compile(r"\((?:(?:non|pas) (?:abordé|détaillé)|(?:pas de|sans|aucun) détail)[^)]*\)", re.IGNORECASE)
+
 #: Répliques, de part et d'autre de la citation, où le nom du responsable est attendu.
 VOISINAGE = 3
 #: Ressemblance minimale (0 à 1) entre la citation et un passage de la transcription.
@@ -185,6 +189,9 @@ def verifier(propositions: Propositions, transcription: Transcription) -> Compte
         ("Point en suspens", propositions.points_en_suspens, compte_rendu.points_en_suspens),
     ):
         for p in source:
+            if rubrique == "Point en suspens" and NON_ABORDE.search(p["texte"]):
+                compte_rendu.rejets.append(Rejet(rubrique, p["texte"], "sujet annoncé, sans rien de plus"))
+                continue
             position = citation_retrouvee(rubrique, p["texte"], p["citation"])
             if position is not None:
                 cible.append(Element(p["texte"], p["citation"], instant(position)))

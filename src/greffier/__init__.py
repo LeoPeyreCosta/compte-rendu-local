@@ -5,7 +5,7 @@ Exemple ::
     from greffier import ClientOllama, TranscripteurWhisper, rediger
 
     transcription = TranscripteurWhisper().transcrire("reunion.wav")
-    compte_rendu = rediger(transcription, ClientOllama(modele="mistral"))
+    compte_rendu = rediger(transcription, ClientOllama())
     print(compte_rendu.en_markdown())
 """
 
